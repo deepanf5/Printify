@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "products": [
+    {
+      "id": "1",
+      "name": "Classic Black T-Shirt",
+      "description": "Premium cotton unisex T-shirt",
+      "price": 599,
+      "category": "men",
+      "color": "Black",
+      "sizes": ["S", "M", "L", "XL"],
+      "image": "assets/images/black-tshirt.jpg",
+      "isFeatured": true,
+      "stock": 50
+    },
+    {
+      "id": "2",
+      "name": "Oversized White T-Shirt",
+      "description": "Comfortable oversized fit",
+      "price": 799,
+      "category": "unisex",
+      "color": "White",
+      "sizes": ["S", "M", "L", "XL"],
+      "image": "assets/images/white-tshirt.jpg",
+      "isFeatured": true,
+      "stock": 30
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Men"
+    },
+    {
+      "id": "2",
+      "name": "Women"
+    },
+    {
+      "id": "3",
+      "name": "Unisex"
+    }
+  ],
+  "orders": [],
+  "customers": []
+}

@@ -1,67 +1,77 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  lucideArrowRight,
-  lucideBadgeCheck,
-  lucideBike,
-  lucideCalendar,
+  lucideChartNoAxesCombined,
   lucideChevronRight,
-  lucideChevronUp,
-  lucideEye,
-  lucideEyeOff,
-  lucideHouse,
-  lucideInbox,
-  lucideLoader,
-  lucideRouteOff,
-  lucideSearch,
+  lucideChevronsUpDown,
+  lucideGalleryVerticalEnd,
+  lucideMegaphone,
+  lucidePackage,
+  lucidePalette,
   lucideSettings,
-  lucideSignpost,
-  lucideSpotlight,
-  lucideWind,
-  lucideWrench,
+  lucideShoppingBag,
+  lucideUsers,
+  lucideWarehouse,
 } from '@ng-icons/lucide';
 import { HlmCollapsibleImports } from '@spartan-ng/helm/collapsible';
 import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
 
 export interface SidebarItem {
   title: string;
-  route?: string;
-  isActive?: boolean;
+  route: string;
 }
 
 export interface SidebarGroup {
   title: string;
   icon: string;
-  route?: string;
   defaultOpen: boolean;
-  items?: SidebarItem[];
+  items: SidebarItem[];
 }
 
 @Component({
-  imports: [HlmSidebarImports, NgIcon, HlmCollapsibleImports],
   selector: 'app-side-bar',
-  styleUrl: './side-bar.css',
+  standalone: true,
+  imports: [
+    HlmSidebarImports,
+    HlmCollapsibleImports,
+    NgIcon,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+  ],
   templateUrl: './side-bar.html',
+  styleUrl: './side-bar.css',
   providers: [
     provideIcons({
-      lucideEye,
-      lucideEyeOff,
-      lucideArrowRight,
-      lucideChevronUp,
       lucideChevronRight,
-      lucideBike,
-      lucideRouteOff,
-      lucideSpotlight,
-      lucideWrench,
-      lucideWind,
-      lucideSignpost,
-      lucideBadgeCheck,
-      lucideLoader,
+      lucideChevronsUpDown,
+      lucideGalleryVerticalEnd,
+      lucidePackage,
+      lucideShoppingBag,
+      lucidePalette,
+      lucideUsers,
+      lucideWarehouse,
+      lucideMegaphone,
+      lucideChartNoAxesCombined,
+      lucideSettings,
     }),
   ],
 })
 export class SideBar {
-  readonly _items = [
+  readonly _store = {
+    name: 'Printify Admin',
+    plan: 'Enterprise',
+    icon: 'lucideGalleryVerticalEnd',
+  };
+
+  readonly _user = {
+    name: 'spartan',
+    email: 'hello@spartan.com',
+    initials: 'SP',
+  };
+
+  readonly _items: SidebarGroup[] = [
     {
       title: 'Products',
       icon: 'lucidePackage',
