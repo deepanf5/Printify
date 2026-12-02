@@ -1,45 +1,179 @@
 {
-  "$schema": "./node_modules/json-server/schema.json",
   "products": [
     {
       "id": "1",
-      "name": "Classic Black T-Shirt",
-      "description": "Premium cotton unisex T-shirt",
-      "price": 599,
-      "category": "men",
-      "color": "Black",
+      "name": "Everyday Classic Crew Tee",
+      "description": "Soft breathable cotton T-shirt ideal for daily custom text and prints.",
+      "price": 499,
+      "category": "Classic Fit",
+      "colors": ["Black", "White", "Navy", "Grey"],
       "sizes": ["S", "M", "L", "XL"],
-      "image": "assets/images/black-tshirt.jpg",
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": true,
+      "stock": 120
+    },
+    {
+      "id": "2",
+      "name": "Streetwear Oversized Tee",
+      "description": "Relaxed drop-shoulder fit with a roomy chest and back print area.",
+      "price": 799,
+      "category": "Oversized",
+      "colors": ["Black", "Off White", "Olive", "Beige"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": true,
+      "stock": 85
+    },
+    {
+      "id": "3",
+      "name": "Essential Polo Tee",
+      "description": "Structured collar T-shirt suited for clean chest logos and emblems.",
+      "price": 699,
+      "category": "Polo",
+      "colors": ["Navy", "Black", "White", "Charcoal"],
+      "sizes": ["M", "L", "XL", "XXL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 60
+    },
+    {
+      "id": "4",
+      "name": "Heavyweight Boxy Tee",
+      "description": "Thick cotton jersey with a boxy silhouette built for bold graphic prints.",
+      "price": 899,
+      "category": "Oversized",
+      "colors": ["Charcoal", "Sand", "Black"],
+      "sizes": ["S", "M", "L", "XL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": true,
+      "stock": 70
+    },
+    {
+      "id": "5",
+      "name": "Supima Soft Crew Tee",
+      "description": "Smooth long-staple cotton for sharp colour vibrancy and all-day comfort.",
+      "price": 649,
+      "category": "Classic Fit",
+      "colors": ["White", "Sky Blue", "Navy", "Black"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "image": "images/products/t-shirts.png",
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 95
+    },
+    {
+      "id": "6",
+      "name": "Acid Wash Vintage Tee",
+      "description": "Faded vintage wash finish that gives custom typography a retro look.",
+      "price": 849,
+      "category": "Oversized",
+      "colors": ["Washed Black", "Washed Grey", "Burgundy"],
+      "sizes": ["S", "M", "L", "XL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
       "isFeatured": true,
       "stock": 50
     },
     {
-      "id": "2",
-      "name": "Oversized White T-Shirt",
-      "description": "Comfortable oversized fit",
-      "price": 799,
-      "category": "unisex",
-      "color": "White",
+      "id": "7",
+      "name": "Raglan Contrast Tee",
+      "description": "Two-tone sporty sleeves with a clean front chest canvas for custom art.",
+      "price": 599,
+      "category": "Classic Fit",
+      "colors": ["White/Black", "White/Red", "Grey/Navy"],
       "sizes": ["S", "M", "L", "XL"],
-      "image": "assets/images/white-tshirt.jpg",
-      "isFeatured": true,
-      "stock": 30
-    }
-  ],
-  "categories": [
-    {
-      "id": "1",
-      "name": "Men"
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 75
     },
     {
-      "id": "2",
-      "name": "Women"
+      "id": "8",
+      "name": "Henley Button Tee",
+      "description": "Casual placket neckline offering a smart yet relaxed base for custom text.",
+      "price": 749,
+      "category": "Polo",
+      "colors": ["Olive", "Navy", "Brown", "Black"],
+      "sizes": ["M", "L", "XL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 65
     },
     {
-      "id": "3",
-      "name": "Unisex"
+      "id": "9",
+      "name": "Longline Drop-Shoulder Tee",
+      "description": "Extended length and wide shoulders designed for layered streetwear prints.",
+      "price": 799,
+      "category": "Oversized",
+      "colors": ["Black", "Stone", "Forest Green"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 55
+    },
+    {
+      "id": "10",
+      "name": "Lightweight Daily Tee",
+      "description": "Airy cotton knit suited for warm weather, events, and quick custom runs.",
+      "price": 449,
+      "category": "Classic Fit",
+      "colors": ["White", "Black", "Yellow", "Teal"],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "image": "images/products/t-shirt-front.png",
+      "images": {
+        "front": "images/products/t-shirt-front.png",
+        "back": "images/products/t-shirt-back.png"
+      },
+      "isFeatured": false,
+      "stock": 150
     }
   ],
   "orders": [],
-  "customers": []
+  "profile": {
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "phone": "9876543210",
+    "address": "12 MG Road, Bengaluru, Karnataka 560001"
+  },
+  "orders": [],
+  "profile": {
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "phone": "9876543210",
+    "address": "12 MG Road, Bengaluru, Karnataka 560001"
+  }
 }

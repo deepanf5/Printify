@@ -8,6 +8,6 @@ export class Product {
   private readonly apiUrl = 'http://localhost:3000/products';
 
   getProduct() {
-    return this.http.get<ProductI>(this.apiUrl);
+    return this.http.get<ProductI[]>(this.apiUrl);
   }
 }

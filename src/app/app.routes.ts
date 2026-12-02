@@ -1,21 +1,24 @@
 import { Routes } from '@angular/router';
-import { Dashboard } from './feature/admin/dashboard/dashboard';
 import { Layout } from './layout/layout/layout';
 
 export const routes: Routes = [
   {
     path: '',
     component: Layout,
-    data: { title: 'Dashboard' },
+    data: { title: 'Products' },
     children: [
       {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'products',
         pathMatch: 'full',
       },
       {
-        path: 'dashboard',
-        loadComponent: () => import('./feature/admin/dashboard/dashboard').then((m) => m.Dashboard),
+        path: 'products',
+        loadComponent: () => import('./feature/products/products').then((c) => c.Products),
+      },
+      {
+        path: 'customize',
+        loadComponent: () => import('./feature/customize/customize').then((c) => c.Customize),
       },
     ],
   },

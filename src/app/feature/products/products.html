@@ -1,0 +1,212 @@
+<section class="mx-auto max-w-7xl space-y-7 pb-10">
+  <!-- Minimal Top Strip -->
+  <div
+    class="rounded-xl border bg-card px-4 py-2 text-center text-xs font-medium tracking-wide text-muted-foreground"
+  >
+    Free shipping above ₹999 · Custom text &amp; prints on 100% cotton tees
+  </div>
+
+  <!-- Modern Hero Banner -->
+  <div
+    class="grid items-center gap-6 rounded-2xl border bg-card p-6 shadow-2xs sm:p-8 md:grid-cols-12"
+  >
+    <div class="space-y-3.5 md:col-span-7">
+      <span
+        class="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-[11px] font-medium text-foreground/80"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+        Custom Merch Studio
+      </span>
+
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Print your own tees</h1>
+
+      <p class="max-w-lg text-sm leading-relaxed text-muted-foreground">
+        Choose a fit, pick your color and size, then customize with text or order plain right away.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          routerLink="/customize"
+          class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Customize a Shirt
+        </a>
+        <span class="text-xs text-muted-foreground">
+          Select color &amp; size on any shirt below
+        </span>
+      </div>
+    </div>
+
+    <!-- Minimal Studio Preview Box -->
+    <div class="flex justify-center md:col-span-5">
+      <div
+        class="flex w-full max-w-[220px] flex-col items-center justify-between gap-3 rounded-xl border bg-muted/40 p-5"
+      >
+        <span
+          class="self-start text-[10px] font-medium uppercase tracking-wider text-muted-foreground"
+        >
+          Studio Blank
+        </span>
+
+        <svg viewBox="0 0 24 24" class="h-20 w-20 fill-foreground/85" aria-hidden="true">
+          <path d="M16.5 3a4.5 4.5 0 0 1-9 0H4L1 8l3.5 2L6 8.5V21h12V8.5L19.5 10 23 8l-3-5h-3.5Z" />
+        </svg>
+
+        <div class="flex w-full items-center justify-between text-[11px] text-muted-foreground">
+          <span>Front · Back · Side</span>
+          <span class="font-medium text-foreground">S–XXL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog Header -->
+  <div class="flex items-center justify-between border-b pb-3">
+    <div>
+      <h2 class="text-base font-semibold tracking-tight">T-Shirts</h2>
+      <p class="text-xs text-muted-foreground">Pick a color and size to customize or order.</p>
+    </div>
+    <span class="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+      {{ productList().length }} styles
+    </span>
+  </div>
+
+  @if (loading()) {
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @for (_ of [1, 2, 3, 4]; track _) {
+        <div class="h-80 animate-pulse rounded-2xl border bg-card"></div>
+      }
+    </div>
+  } @else if (error()) {
+    <div
+      class="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
+    >
+      {{ error() }}
+    </div>
+  } @else {
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @for (item of productList(); track item.id) {
+        <article
+          class="group flex flex-col justify-between rounded-2xl border bg-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+        >
+          <div>
+            <!-- Image Well -->
+            <div
+              class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3"
+            >
+              @if (item.isFeatured) {
+                <span
+                  class="absolute top-2.5 left-2.5 z-10 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-medium text-primary-foreground"
+                >
+                  Featured
+                </span>
+              }
+
+              @if (!brokenImages()[item.id]) {
+                <img
+                  [src]="getActiveImage(item)"
+                  [alt]="item.name + ' - ' + getActiveAngle(item)"
+                  (error)="markImageBroken(item.id)"
+                  class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              } @else {
+                <div class="flex flex-col items-center gap-1 text-muted-foreground/60">
+                  <svg viewBox="0 0 24 24" class="h-12 w-12 fill-current" aria-hidden="true">
+                    <path
+                      d="M16.5 3a4.5 4.5 0 0 1-9 0H4L1 8l3.5 2L6 8.5V21h12V8.5L19.5 10 23 8l-3-5h-3.5Z"
+                    />
+                  </svg>
+                  <span class="text-[10px] font-medium uppercase tracking-wider">
+                    {{ item.category }}
+                  </span>
+                </div>
+              }
+            </div>
+
+            <!-- Angle Switcher -->
+            @if (getAvailableAngles(item).length > 1) {
+              <div class="mt-2 flex gap-1">
+                @for (angle of getAvailableAngles(item); track angle) {
+                  <button
+                    type="button"
+                    (click)="setAngle(item.id, angle)"
+                    [class.bg-primary]="getActiveAngle(item) === angle"
+                    [class.text-primary-foreground]="getActiveAngle(item) === angle"
+                    [class.border-primary]="getActiveAngle(item) === angle"
+                    class="flex-1 cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[10px] font-medium capitalize transition-colors hover:bg-muted"
+                  >
+                    {{ angle }}
+                  </button>
+                }
+              </div>
+            }
+
+            <!-- Title, Category & Price -->
+            <div class="mt-3 flex items-start justify-between gap-2 px-0.5">
+              <div class="min-w-0">
+                <h3 class="truncate text-sm font-semibold">{{ item.name }}</h3>
+                <p class="text-[11px] text-muted-foreground">{{ item.category }}</p>
+              </div>
+              <span class="shrink-0 text-sm font-semibold tabular-nums">
+                {{ item.price | currency: 'INR' : 'symbol' : '1.0-0' }}
+              </span>
+            </div>
+
+            <!-- Color Selector -->
+            <div class="mt-3 flex flex-wrap gap-1.5 px-0.5">
+              @for (color of item.colors; track color) {
+                <button
+                  type="button"
+                  (click)="selectColor(item.id, color)"
+                  [class.bg-primary]="getSelection(item.id).color === color"
+                  [class.text-primary-foreground]="getSelection(item.id).color === color"
+                  [class.border-primary]="getSelection(item.id).color === color"
+                  class="cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[11px] font-medium transition-colors hover:bg-muted"
+                >
+                  {{ color }}
+                </button>
+              }
+            </div>
+
+            <!-- Size Selector -->
+            <div class="mt-2 flex flex-wrap gap-1.5 px-0.5">
+              @for (size of item.sizes; track size) {
+                <button
+                  type="button"
+                  (click)="selectSize(item.id, size)"
+                  [class.bg-primary]="getSelection(item.id).size === size"
+                  [class.text-primary-foreground]="getSelection(item.id).size === size"
+                  [class.border-primary]="getSelection(item.id).size === size"
+                  class="cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[11px] font-medium transition-colors hover:bg-muted"
+                >
+                  {{ size }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-4 grid grid-cols-2 gap-2 px-0.5">
+            <button
+              type="button"
+              [disabled]="!hasColorAndSize(item)"
+              (click)="onCustomize(item)"
+              class="cursor-pointer rounded-lg border bg-background py-1.5 text-xs font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Customize
+            </button>
+
+            <button
+              type="button"
+              [disabled]="!hasColorAndSize(item)"
+              (click)="onOrderNow(item)"
+              class="cursor-pointer rounded-lg bg-primary py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Order Now
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

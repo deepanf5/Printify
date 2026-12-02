@@ -1,0 +1,328 @@
+<section class="mx-auto max-w-6xl space-y-6 pb-8">
+  <div class="flex items-center justify-between border-b pb-3">
+    <div>
+      <h1 class="text-xl font-semibold tracking-tight">Customize T-Shirt</h1>
+      <p class="text-xs text-muted-foreground">
+        Upload up to {{ maxImages }} images, pick one for Front or Back, and drag or adjust
+        position.
+      </p>
+    </div>
+
+    @if (uploadedLogos().length > 0) {
+      <button
+        type="button"
+        (click)="clearAllUploads(fileInput)"
+        class="cursor-pointer rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
+      >
+        Clear All ({{ uploadedLogos().length }}/{{ maxImages }})
+      </button>
+    }
+  </div>
+
+  <div class="grid items-start gap-6 lg:grid-cols-12">
+    <!-- Shirt Preview Stage -->
+    <div class="space-y-3 rounded-2xl border bg-card p-5 lg:col-span-7">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-medium text-muted-foreground">
+          {{ shirtColor() }} · {{ angle() }} view
+        </span>
+
+        <div class="inline-flex rounded-lg border bg-muted/60 p-0.5 text-xs">
+          @for (view of ['front', 'back']; track view) {
+            <button
+              type="button"
+              (click)="setAngle($any(view))"
+              [class.bg-card]="angle() === view"
+              [class.shadow-2xs]="angle() === view"
+              class="cursor-pointer rounded-md px-3 py-1 font-medium capitalize transition-all"
+            >
+              {{ view }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div
+        class="relative flex aspect-square max-h-[460px] w-full items-center justify-center overflow-hidden rounded-xl border bg-white p-6"
+      >
+        @if (activeShirtImage() && !brokenImage()) {
+          <div class="relative flex h-full w-full items-center justify-center">
+            <img
+              [src]="activeShirtImage()"
+              [alt]="(activeProduct()?.name ?? 'T-Shirt') + ' ' + angle()"
+              (error)="brokenImage.set(true)"
+              class="h-full w-full object-contain transition-all duration-200"
+            />
+            @if (shirtColor() !== 'Black') {
+              <div
+                [style.background-color]="shirtFill()"
+                class="pointer-events-none absolute inset-0 opacity-35 mix-blend-screen transition-colors duration-200"
+              ></div>
+            }
+          </div>
+        } @else {
+          <svg
+            viewBox="0 0 320 300"
+            class="h-full max-h-[350px] w-auto drop-shadow-sm transition-colors duration-200"
+            aria-hidden="true"
+          >
+            <path
+              [attr.fill]="shirtFill()"
+              stroke="rgba(100, 116, 139, 0.35)"
+              stroke-width="2"
+              d="M112 24 C128 42, 192 42, 208 24 L256 44 L298 106 L256 132 L234 98 L234 276 L86 276 L86 98 L64 132 L22 106 L64 44 Z"
+            />
+            @if (angle() === 'front') {
+              <path
+                fill="none"
+                [attr.stroke]="trimStroke()"
+                stroke-width="2.5"
+                d="M115 27 C132 54, 188 54, 205 27"
+              />
+            } @else {
+              <path
+                fill="none"
+                [attr.stroke]="trimStroke()"
+                stroke-width="2.5"
+                d="M118 25 C138 33, 182 33, 202 25"
+              />
+              <path
+                fill="none"
+                stroke-dasharray="4 3"
+                [attr.stroke]="trimStroke()"
+                stroke-width="1.8"
+                d="M86 68 Q160 78 234 68"
+              />
+            }
+          </svg>
+        }
+
+        <!-- Active Uploaded Image / Logo Overlay (Manual Drag + Remove Button) -->
+        @if (activeLogo(); as currentLogo) {
+          <div
+            (pointerdown)="onArtworkPointerDown($event)"
+            [style.transform]="'translate(' + posX() + 'px, ' + posY() + 'px)'"
+            title="Drag to position manually"
+            class="group/logo absolute flex h-44 w-36 cursor-grab items-center justify-center overflow-visible rounded-md px-2 active:cursor-grabbing touch-none select-none hover:outline hover:outline-1 hover:outline-dashed hover:outline-slate-400"
+          >
+            <button
+              type="button"
+              (pointerdown)="$event.stopPropagation()"
+              (click)="removeActiveLogo()"
+              aria-label="Remove logo from shirt"
+              title="Remove logo"
+              class="pointer-events-auto absolute -top-2 -right-2 z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border bg-background text-[11px] font-bold text-foreground shadow-2xs opacity-0 transition-opacity group-hover/logo:opacity-100 hover:bg-destructive hover:text-destructive-foreground"
+            >
+              ×
+            </button>
+
+            <img
+              [src]="currentLogo.dataUrl"
+              [alt]="currentLogo.name"
+              [style.width.%]="imageScale()"
+              [style.height.%]="imageScale()"
+              [style.max-width]="'none'"
+              [style.max-height]="'none'"
+              draggable="false"
+              class="pointer-events-none object-contain transition-all duration-150"
+            />
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Upload, Gallery & Position Controls -->
+    <div class="space-y-5 rounded-2xl border bg-card p-5 lg:col-span-5">
+      @if (activeProduct(); as prod) {
+        <div class="space-y-1.5">
+          <span class="text-xs font-semibold">Shirt Color</span>
+          <div class="flex flex-wrap gap-1.5">
+            @for (color of prod.colors; track color) {
+              <button
+                type="button"
+                (click)="shirtColor.set(color)"
+                [class.bg-primary]="shirtColor() === color"
+                [class.text-primary-foreground]="shirtColor() === color"
+                [class.border-primary]="shirtColor() === color"
+                class="cursor-pointer rounded-md border bg-background px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted"
+              >
+                {{ color }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="shirt-image-upload" class="block text-xs font-semibold">
+            Upload Images / Logos
+          </label>
+          <span class="text-[11px] text-muted-foreground">
+            {{ uploadedLogos().length }} / {{ maxImages }} uploaded
+          </span>
+        </div>
+
+        <input
+          #fileInput
+          id="shirt-image-upload"
+          type="file"
+          accept="image/*"
+          multiple
+          [disabled]="remainingSlots() === 0"
+          (change)="onFilesSelected($event)"
+          class="block w-full cursor-pointer rounded-lg border bg-background px-3 py-2 text-xs file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium disabled:cursor-not-allowed disabled:opacity-50"
+        />
+        <p class="text-[11px] text-muted-foreground">
+          Add up to {{ maxImages }} images one by one or together (up to 5 MB each).
+        </p>
+
+        @if (uploadError(); as err) {
+          <p
+            class="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          >
+            {{ err }}
+          </p>
+        }
+      </div>
+
+      <!-- Gallery (Max 4) -->
+      @if (uploadedLogos().length > 0) {
+        <div class="space-y-2 border-t pt-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Pick Image for {{ angle() }}</span>
+            <span class="text-[11px] text-muted-foreground">
+              {{ remainingSlots() }} slot(s) left
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 rounded-xl border bg-muted/30 p-2 sm:grid-cols-4">
+            @for (logo of uploadedLogos(); track logo.id) {
+              <div
+                class="flex flex-col items-center gap-1 rounded-lg border bg-background p-1.5 transition-all"
+                [class.border-primary]="activeLogo()?.id === logo.id"
+                [class.ring-1]="activeLogo()?.id === logo.id"
+                [class.ring-primary]="activeLogo()?.id === logo.id"
+              >
+                <button
+                  type="button"
+                  (click)="selectLogo(logo.id)"
+                  class="flex w-full cursor-pointer flex-col items-center gap-1"
+                >
+                  <img [src]="logo.dataUrl" [alt]="logo.name" class="h-10 w-10 object-contain" />
+                  <span class="w-full truncate text-[10px] font-medium">{{ logo.name }}</span>
+                </button>
+                <button
+                  type="button"
+                  (click)="removeLogo(logo.id, fileInput)"
+                  class="cursor-pointer text-[9px] text-muted-foreground hover:text-destructive"
+                >
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeLogo()) {
+        <div class="space-y-1.5 border-t pt-4">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Artwork Size ({{ angle() }})</span>
+            <span class="text-muted-foreground">{{ imageScale() }}%</span>
+          </div>
+          <input
+            type="range"
+            min="35"
+            max="150"
+            [value]="imageScale()"
+            (input)="onScaleChange($event)"
+            class="w-full accent-primary"
+          />
+        </div>
+
+        <!-- Position Presets + Manual Sliders -->
+        <div class="space-y-3 border-t pt-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Position ({{ angle() }})</span>
+            <button
+              type="button"
+              (click)="resetPosition()"
+              class="cursor-pointer text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            >
+              Center
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              (click)="applyPreset('center')"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+            >
+              Center
+            </button>
+            <button
+              type="button"
+              (click)="applyPreset('top-center')"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+            >
+              Top Center
+            </button>
+            <button
+              type="button"
+              (click)="applyPreset('lower-center')"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+            >
+              Lower Center
+            </button>
+            <button
+              type="button"
+              (click)="applyPreset('left')"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+            >
+              Left
+            </button>
+            <button
+              type="button"
+              (click)="applyPreset('right')"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+            >
+              Right
+            </button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-muted-foreground">Horizontal (X)</span>
+              <span class="tabular-nums text-muted-foreground">{{ posX() }}px</span>
+            </div>
+            <input
+              type="range"
+              min="-75"
+              max="75"
+              [value]="posX()"
+              (input)="onPosXChange($event)"
+              class="w-full accent-primary"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-muted-foreground">Vertical (Y)</span>
+              <span class="tabular-nums text-muted-foreground">{{ posY() }}px</span>
+            </div>
+            <input
+              type="range"
+              min="-75"
+              max="80"
+              [value]="posY()"
+              (input)="onPosYChange($event)"
+              class="w-full accent-primary"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
