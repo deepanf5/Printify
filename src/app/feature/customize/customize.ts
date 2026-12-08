@@ -1,8 +1,19 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  HostListener,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { ProductI } from '../../core/model/product.model';
 import { Product } from '../../core/services/product';
+import { Preview, SideDesignValue } from '../preview/preview';
 
 export interface UploadedLogoItem {
   id: string;
@@ -19,6 +30,19 @@ export interface SideCustomization {
 
 export type ShirtSide = 'front' | 'back';
 export type PositionPreset = 'center' | 'top-center' | 'lower-center' | 'left' | 'right';
+
+export interface CustomCheckoutSnapshot {
+  productId: string;
+  productName: string;
+  color: string;
+  size: string;
+  shirtHex: string;
+  frontImage: string;
+  backImage: string;
+  sides: Record<ShirtSide, SideDesignValue>;
+}
+
+export const CUSTOM_CHECKOUT_STORAGE_KEY = 'printify_custom_checkout_v1';
 
 const MAX_UPLOAD_IMAGES = 4;
 
@@ -63,12 +87,13 @@ const LIGHT_SHIRT_COLORS = new Set([
 @Component({
   selector: 'app-customize',
   standalone: true,
-  imports: [],
+  imports: [HlmButtonImports, Preview, HlmAlertDialogImports],
   templateUrl: './customize.html',
   styleUrl: './customize.css',
 })
 export class Customize implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly productService = inject(Product);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -83,14 +108,15 @@ export class Customize implements OnInit {
   readonly products = signal<ProductI[]>([]);
   readonly selectedProductId = signal<string>('');
   readonly shirtColor = signal<string>('Black');
+  readonly selectedSize = signal<string>('L');
   readonly angle = signal<ShirtSide>('front');
   readonly brokenImage = signal<boolean>(false);
+  readonly previewOpen = signal<boolean>(false);
+  readonly refreshConfirmOpen = signal<boolean>(false);
 
-  // Gallery of uploaded images / logos (max 4 total)
   readonly uploadedLogos = signal<UploadedLogoItem[]>([]);
   readonly uploadError = signal<string | null>(null);
 
-  // Per-side customization state ('front' and 'back')
   readonly sideStates = signal<Record<ShirtSide, SideCustomization>>({
     front: { ...DEFAULT_SIDE_STATE },
     back: { ...DEFAULT_SIDE_STATE },
@@ -137,6 +163,21 @@ export class Customize implements OnInit {
       : 'rgba(255, 255, 255, 0.26)',
   );
 
+  readonly frontDesignValue = computed<SideDesignValue>(() => this.buildSideDesignValue('front'));
+
+  readonly backDesignValue = computed<SideDesignValue>(() => this.buildSideDesignValue('back'));
+
+  readonly hasUnsavedDesign = computed(
+    () =>
+      this.uploadedLogos().length > 0 ||
+      this.sideStates().front.logoId !== null ||
+      this.sideStates().back.logoId !== null ||
+      this.sideStates().front.x !== 0 ||
+      this.sideStates().front.y !== 0 ||
+      this.sideStates().back.x !== 0 ||
+      this.sideStates().back.y !== 0,
+  );
+
   constructor() {
     this.destroyRef.onDestroy(() => {
       for (const reader of this.activeReaders) {
@@ -149,9 +190,29 @@ export class Customize implements OnInit {
     });
   }
 
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.refreshConfirmOpen()) {
+      this.cancelRefresh();
+      return;
+    }
+    if (this.previewOpen()) {
+      this.closePreview();
+    }
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedDesign()) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  }
+
   ngOnInit(): void {
     const qpId = this.route.snapshot.queryParamMap.get('productId');
     const qpColor = this.route.snapshot.queryParamMap.get('color');
+    const qpSize = this.route.snapshot.queryParamMap.get('size');
 
     this.productService
       .getProduct()
@@ -164,10 +225,25 @@ export class Customize implements OnInit {
             this.selectedProductId.set(prod.id);
             const initialColor =
               qpColor && prod.colors.includes(qpColor) ? qpColor : (prod.colors[0] ?? 'Black');
+            const initialSize =
+              qpSize && prod.sizes.includes(qpSize) ? qpSize : (prod.sizes[0] ?? 'L');
             this.shirtColor.set(initialColor);
+            this.selectedSize.set(initialSize);
           }
         },
       });
+  }
+
+  private buildSideDesignValue(side: ShirtSide): SideDesignValue {
+    const cfg = this.sideStates()[side];
+    const logo = this.uploadedLogos().find((l) => l.id === cfg.logoId) ?? null;
+    return {
+      logoDataUrl: logo?.dataUrl ?? null,
+      logoName: logo?.name ?? '',
+      scale: cfg.scale,
+      x: cfg.x,
+      y: cfg.y,
+    };
   }
 
   setAngle(nextAngle: ShirtSide): void {
@@ -175,7 +251,6 @@ export class Customize implements OnInit {
     this.brokenImage.set(false);
     this.angle.set(nextAngle);
 
-    // Move back-side vertical position toward the top when switching to back
     if (nextAngle === 'back') {
       this.sideStates.update((sides) => ({
         ...sides,
@@ -391,5 +466,66 @@ export class Customize implements OnInit {
   removeActiveLogo(): void {
     this.stopDragging();
     this.updateCurrentSide({ logoId: null, x: 0, y: 0, scale: 80 });
+  }
+
+  openPreview(): void {
+    this.stopDragging();
+    this.previewOpen.set(true);
+  }
+
+  closePreview(): void {
+    this.previewOpen.set(false);
+  }
+
+  proceedToOrder(): void {
+    const prod = this.activeProduct();
+    this.previewOpen.set(false);
+
+    const snapshot: CustomCheckoutSnapshot = {
+      productId: prod?.id ?? '',
+      productName: prod?.name ?? 'T-Shirt',
+      color: this.shirtColor(),
+      size: this.selectedSize(),
+      shirtHex: this.shirtFill(),
+      frontImage: prod?.images?.front ?? prod?.image ?? '',
+      backImage: prod?.images?.back ?? '',
+      sides: {
+        front: this.frontDesignValue(),
+        back: this.backDesignValue(),
+      },
+    };
+
+    try {
+      sessionStorage.setItem(CUSTOM_CHECKOUT_STORAGE_KEY, JSON.stringify(snapshot));
+    } catch {
+      // Ignore storage quota errors if uploaded data URLs are very large
+    }
+
+    this.router.navigate(['/check-out'], {
+      queryParams: {
+        ...(prod ? { productId: prod.id } : {}),
+        color: this.shirtColor(),
+        size: this.selectedSize(),
+        mode: 'custom',
+      },
+    });
+  }
+
+  openRefreshConfirm(): void {
+    if (!this.hasUnsavedDesign()) {
+      this.confirmRefresh();
+      return;
+    }
+    this.refreshConfirmOpen.set(true);
+  }
+
+  cancelRefresh(): void {
+    this.refreshConfirmOpen.set(false);
+  }
+
+  confirmRefresh(): void {
+    this.refreshConfirmOpen.set(false);
+    this.clearAllUploads();
+    window.location.reload();
   }
 }

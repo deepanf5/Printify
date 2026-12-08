@@ -1,102 +1,246 @@
-<section class="mx-auto max-w-7xl space-y-7 pb-10">
-  <!-- Minimal Top Strip -->
-  <div
-    class="rounded-xl border bg-card px-4 py-2 text-center text-xs font-medium tracking-wide text-muted-foreground"
+<section class="mx-auto max-w-7xl space-y-8 pb-14">
+  <!-- Glass Editorial Hero Banner -->
+  <header
+    class="animate-fade-up relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-100/90 via-white/80 to-indigo-50/60 p-6 shadow-sm backdrop-blur-xl sm:p-9 lg:p-11 dark:border-white/15 dark:from-slate-900/80 dark:via-slate-900/60 dark:to-indigo-950/40"
   >
-    Free shipping above ₹999 · Custom text &amp; prints on 100% cotton tees
-  </div>
-
-  <!-- Modern Hero Banner -->
-  <div
-    class="grid items-center gap-6 rounded-2xl border bg-card p-6 shadow-2xs sm:p-8 md:grid-cols-12"
-  >
-    <div class="space-y-3.5 md:col-span-7">
-      <span
-        class="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-[11px] font-medium text-foreground/80"
-      >
-        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-        Custom Merch Studio
-      </span>
-
-      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Print your own tees</h1>
-
-      <p class="max-w-lg text-sm leading-relaxed text-muted-foreground">
-        Choose a fit, pick your color and size, then customize with text or order plain right away.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a
-          routerLink="/customize"
-          class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+    <div class="grid items-center gap-6 md:grid-cols-12">
+      <div class="space-y-3.5 md:col-span-8">
+        <p
+          class="text-[11px] font-semibold tracking-widest text-indigo-600 uppercase dark:text-indigo-400"
         >
-          Customize a Shirt
-        </a>
-        <span class="text-xs text-muted-foreground">
-          Select color &amp; size on any shirt below
-        </span>
+          Printify Studio Edit
+        </p>
+
+        <h1
+          class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.12] dark:text-white"
+        >
+          Discover the Exclusive <br class="hidden sm:inline" />
+          Selections of <span class="font-bold">Tee Series</span>
+        </h1>
+
+        <p class="max-w-lg text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+          Don&rsquo;t hesitate to explore our collection! Pick a color and size to customize front
+          or back artwork, or order a clean tee right away.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            routerLink="/customize"
+            class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-indigo-500 dark:text-white dark:hover:bg-indigo-400"
+          >
+            <span>Customize a Shirt</span>
+            <span>&rarr;</span>
+          </a>
+          <span
+            class="rounded-full border border-white/80 bg-white/70 px-3.5 py-2 text-[11px] text-slate-600 backdrop-blur-sm dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
+          >
+            Free shipping above ₹999
+          </span>
+        </div>
       </div>
-    </div>
 
-    <!-- Minimal Studio Preview Box -->
-    <div class="flex justify-center md:col-span-5">
-      <div
-        class="flex w-full max-w-[220px] flex-col items-center justify-between gap-3 rounded-xl border bg-muted/40 p-5"
-      >
-        <span
-          class="self-start text-[10px] font-medium uppercase tracking-wider text-muted-foreground"
+      <!-- Glass Studio Blank Card on Right -->
+      <div class="hidden justify-end md:flex md:col-span-4">
+        <div
+          class="animate-float flex w-full max-w-[220px] flex-col items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/65 p-5 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/5"
         >
-          Studio Blank
-        </span>
-
-        <svg viewBox="0 0 24 24" class="h-20 w-20 fill-foreground/85" aria-hidden="true">
-          <path d="M16.5 3a4.5 4.5 0 0 1-9 0H4L1 8l3.5 2L6 8.5V21h12V8.5L19.5 10 23 8l-3-5h-3.5Z" />
-        </svg>
-
-        <div class="flex w-full items-center justify-between text-[11px] text-muted-foreground">
-          <span>Front · Back · Side</span>
-          <span class="font-medium text-foreground">S–XXL</span>
+          <span
+            class="self-start text-[10px] font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400"
+          >
+            100% Cotton
+          </span>
+          <svg
+            viewBox="0 0 24 24"
+            class="h-16 w-16 fill-slate-800/85 dark:fill-white/85"
+            aria-hidden="true"
+          >
+            <path
+              d="M16.5 3a4.5 4.5 0 0 1-9 0H4L1 8l3.5 2L6 8.5V21h12V8.5L19.5 10 23 8l-3-5h-3.5Z"
+            />
+          </svg>
+          <div
+            class="flex w-full items-center justify-between text-[11px] text-slate-500 dark:text-slate-400"
+          >
+            <span>Front &amp; Back</span>
+            <span class="font-semibold text-slate-900 dark:text-white">All Sizes</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Catalog Header -->
-  <div class="flex items-center justify-between border-b pb-3">
-    <div>
-      <h2 class="text-base font-semibold tracking-tight">T-Shirts</h2>
-      <p class="text-xs text-muted-foreground">Pick a color and size to customize or order.</p>
+  <!-- Top Filter Bar Right Above Card Section -->
+  <div id="catalog-main" class="animate-fade-up space-y-4 [animation-delay:80ms]">
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10"
+    >
+      <div>
+        <h2
+          class="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white"
+        >
+          T-Shirt Collection
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Pick a color and size on any tee to customize or order.
+        </p>
+      </div>
+
+      <span
+        class="rounded-full border border-slate-200/80 bg-white/70 px-3.5 py-1 text-xs font-medium tabular-nums text-slate-600 backdrop-blur-sm dark:border-white/15 dark:bg-white/5 dark:text-slate-300"
+      >
+        {{ productList().length }} {{ productList().length === 1 ? 'tee' : 'tees' }}
+      </span>
     </div>
-    <span class="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-      {{ productList().length }} styles
-    </span>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/65 p-3 shadow-xs backdrop-blur-md dark:border-white/15 dark:bg-white/[0.06]"
+    >
+      <!-- Category / Mode Pills -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a
+          href="#catalog-main"
+          class="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-transform hover:scale-[1.02] dark:bg-indigo-500 dark:text-white"
+        >
+          All Tees
+        </a>
+        <a
+          routerLink="/customize"
+          class="rounded-full border border-slate-200/80 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+        >
+          Custom Print
+        </a>
+        <span
+          class="rounded-full border border-slate-200/70 bg-slate-100/60 px-3.5 py-1.5 text-xs text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400"
+        >
+          Oversized Fit
+        </span>
+        <span
+          class="rounded-full border border-slate-200/70 bg-slate-100/60 px-3.5 py-1.5 text-xs text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400"
+        >
+          Classic Crew
+        </span>
+        <span
+          class="rounded-full border border-slate-200/70 bg-slate-100/60 px-3.5 py-1.5 text-xs text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400"
+        >
+          Heavyweight
+        </span>
+      </div>
+
+      <!-- Quick Action Link -->
+      <a
+        routerLink="/customize"
+        class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-indigo-500 dark:text-white"
+      >
+        <span>Open Studio</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
   </div>
 
+  <!-- Product Card Section -->
   @if (loading()) {
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Glass Loading Skeleton Grid -->
+    <div
+      aria-busy="true"
+      aria-label="Loading products"
+      class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+    >
       @for (_ of [1, 2, 3, 4]; track _) {
-        <div class="h-80 animate-pulse rounded-2xl border bg-card"></div>
+        <div
+          class="flex flex-col justify-between rounded-3xl border border-white/80 bg-white/60 p-3.5 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05]"
+        >
+          <div>
+            <!-- Glass Image Frame Skeleton -->
+            <div
+              class="relative flex aspect-[4/5] w-full flex-col justify-between rounded-2xl border border-white/70 bg-white/70 p-3 dark:border-white/10 dark:bg-slate-950/50"
+            >
+              <div
+                class="h-5 w-16 animate-pulse rounded-full bg-slate-200/80 dark:bg-white/10"
+              ></div>
+              <div
+                class="mx-auto h-36 w-32 animate-pulse rounded-xl bg-slate-200/70 dark:bg-white/10"
+              ></div>
+              <div class="flex gap-1 rounded-full bg-slate-200/60 p-1 dark:bg-white/5">
+                <div
+                  class="h-5 flex-1 animate-pulse rounded-full bg-slate-300/80 dark:bg-white/10"
+                ></div>
+                <div
+                  class="h-5 flex-1 animate-pulse rounded-full bg-slate-200/70 dark:bg-white/5"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Title & Subtitle Skeleton -->
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div
+                  class="h-4 w-32 animate-pulse rounded-md bg-slate-200/85 dark:bg-white/10"
+                ></div>
+                <div
+                  class="h-3.5 w-12 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"
+                ></div>
+              </div>
+              <div class="h-3 w-40 animate-pulse rounded-md bg-slate-200/65 dark:bg-white/5"></div>
+            </div>
+
+            <!-- Color Chips Skeleton -->
+            <div class="mt-2.5 flex flex-wrap gap-1">
+              <div class="h-5 w-12 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+              <div class="h-5 w-12 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+              <div class="h-5 w-14 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+            </div>
+
+            <!-- Size Chips Skeleton -->
+            <div class="mt-1.5 flex flex-wrap gap-1">
+              <div class="h-5 w-7 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+              <div class="h-5 w-7 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+              <div class="h-5 w-7 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+              <div class="h-5 w-8 animate-pulse rounded-md bg-slate-200/75 dark:bg-white/10"></div>
+            </div>
+          </div>
+
+          <!-- Footer Price + Customize / Order Buttons Skeleton -->
+          <div class="mt-3.5 flex items-center gap-2">
+            <div class="h-8 w-16 animate-pulse rounded-lg bg-slate-300/80 dark:bg-white/15"></div>
+            <div class="h-8 flex-1 animate-pulse rounded-lg bg-slate-200/80 dark:bg-white/10"></div>
+            <div class="h-8 flex-1 animate-pulse rounded-lg bg-slate-300/80 dark:bg-white/15"></div>
+          </div>
+        </div>
       }
     </div>
   } @else if (error()) {
     <div
-      class="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
+      role="alert"
+      class="animate-fade-up rounded-2xl border border-rose-300/70 bg-rose-50/80 p-4 text-xs font-medium text-rose-700 backdrop-blur-md dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200"
     >
       {{ error() }}
     </div>
+  } @else if (productList().length === 0) {
+    <div
+      class="animate-fade-up rounded-3xl border border-white/80 bg-white/65 p-12 text-center backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05]"
+    >
+      <p class="text-sm font-semibold text-slate-900 dark:text-white">
+        No T-shirts available right now
+      </p>
+      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        Check back soon or launch the customizer directly.
+      </p>
+    </div>
   } @else {
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      @for (item of productList(); track item.id) {
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (item of productList(); track item.id; let idx = $index) {
         <article
-          class="group flex flex-col justify-between rounded-2xl border bg-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+          [style.animation-delay.ms]="idx * 60"
+          class="animate-fade-up group flex flex-col justify-between rounded-3xl border border-white/80 bg-white/65 p-3.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/80 hover:shadow-md dark:border-white/15 dark:bg-white/[0.06] dark:hover:border-white/25 dark:hover:bg-white/[0.1]"
         >
           <div>
-            <!-- Image Well -->
+            <!-- Glass Image Frame -->
             <div
-              class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3"
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/70 bg-white/80 transition-colors duration-300 group-hover:bg-white dark:border-white/10 dark:bg-slate-950/60"
             >
               @if (item.isFeatured) {
                 <span
-                  class="absolute top-2.5 left-2.5 z-10 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-medium text-primary-foreground"
+                  class="absolute top-3 left-3 z-10 rounded-full bg-slate-900/90 px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-2xs backdrop-blur-xs dark:bg-indigo-500"
                 >
                   Featured
                 </span>
@@ -107,77 +251,94 @@
                   [src]="getActiveImage(item)"
                   [alt]="item.name + ' - ' + getActiveAngle(item)"
                   (error)="markImageBroken(item.id)"
-                  class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  class="h-full w-full object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               } @else {
-                <div class="flex flex-col items-center gap-1 text-muted-foreground/60">
+                <div
+                  class="flex h-full w-full flex-col items-center justify-center gap-1.5 text-slate-400"
+                >
                   <svg viewBox="0 0 24 24" class="h-12 w-12 fill-current" aria-hidden="true">
                     <path
                       d="M16.5 3a4.5 4.5 0 0 1-9 0H4L1 8l3.5 2L6 8.5V21h12V8.5L19.5 10 23 8l-3-5h-3.5Z"
                     />
                   </svg>
-                  <span class="text-[10px] font-medium uppercase tracking-wider">
+                  <span class="text-[10px] font-semibold tracking-wider uppercase">
                     {{ item.category }}
                   </span>
                 </div>
               }
+
+              <!-- Glass Angle Toggle -->
+              @if (getAvailableAngles(item).length > 1) {
+                <div
+                  class="absolute right-3 bottom-3 left-3 z-10 flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/80 p-1 shadow-2xs backdrop-blur-md dark:border-white/15 dark:bg-slate-900/80"
+                >
+                  @for (angle of getAvailableAngles(item); track angle) {
+                    <button
+                      type="button"
+                      (click)="setAngle(item.id, angle)"
+                      [class.!bg-slate-900]="getActiveAngle(item) === angle"
+                      [class.!text-white]="getActiveAngle(item) === angle"
+                      [class.text-slate-700]="getActiveAngle(item) !== angle"
+                      [class.dark:text-slate-300]="getActiveAngle(item) !== angle"
+                      class="flex-1 cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-medium capitalize transition-colors hover:text-slate-950 dark:hover:text-white"
+                    >
+                      {{ angle }}
+                    </button>
+                  }
+                </div>
+              }
             </div>
 
-            <!-- Angle Switcher -->
-            @if (getAvailableAngles(item).length > 1) {
-              <div class="mt-2 flex gap-1">
-                @for (angle of getAvailableAngles(item); track angle) {
-                  <button
-                    type="button"
-                    (click)="setAngle(item.id, angle)"
-                    [class.bg-primary]="getActiveAngle(item) === angle"
-                    [class.text-primary-foreground]="getActiveAngle(item) === angle"
-                    [class.border-primary]="getActiveAngle(item) === angle"
-                    class="flex-1 cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[10px] font-medium capitalize transition-colors hover:bg-muted"
-                  >
-                    {{ angle }}
-                  </button>
-                }
+            <!-- Title & Subtitle -->
+            <div class="mt-3 space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3
+                  class="truncate text-sm font-semibold tracking-tight text-slate-900 dark:text-white"
+                >
+                  {{ item.name }}
+                </h3>
+                <span class="shrink-0 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  {{ item.sizes.length }} sizes
+                </span>
               </div>
-            }
-
-            <!-- Title, Category & Price -->
-            <div class="mt-3 flex items-start justify-between gap-2 px-0.5">
-              <div class="min-w-0">
-                <h3 class="truncate text-sm font-semibold">{{ item.name }}</h3>
-                <p class="text-[11px] text-muted-foreground">{{ item.category }}</p>
-              </div>
-              <span class="shrink-0 text-sm font-semibold tabular-nums">
-                {{ item.price | currency: 'INR' : 'symbol' : '1.0-0' }}
-              </span>
+              <p class="line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
+                {{ item.category }} &middot; {{ item.colors.join(', ') }}
+              </p>
             </div>
 
-            <!-- Color Selector -->
-            <div class="mt-3 flex flex-wrap gap-1.5 px-0.5">
+            <!-- Color Chips -->
+            <div class="mt-2.5 flex flex-wrap gap-1">
               @for (color of item.colors; track color) {
                 <button
                   type="button"
                   (click)="selectColor(item.id, color)"
-                  [class.bg-primary]="getSelection(item.id).color === color"
-                  [class.text-primary-foreground]="getSelection(item.id).color === color"
-                  [class.border-primary]="getSelection(item.id).color === color"
-                  class="cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[11px] font-medium transition-colors hover:bg-muted"
+                  [class.!bg-slate-900]="getSelection(item.id).color === color"
+                  [class.!border-slate-900]="getSelection(item.id).color === color"
+                  [class.!text-white]="getSelection(item.id).color === color"
+                  [class.bg-white/80]="getSelection(item.id).color !== color"
+                  [class.text-slate-800]="getSelection(item.id).color !== color"
+                  [class.border-slate-200/90]="getSelection(item.id).color !== color"
+                  class="cursor-pointer rounded-md border px-2 py-0.5 text-[10px] font-medium backdrop-blur-xs transition-all hover:border-slate-400 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
                 >
                   {{ color }}
                 </button>
               }
             </div>
 
-            <!-- Size Selector -->
-            <div class="mt-2 flex flex-wrap gap-1.5 px-0.5">
+            <!-- Size Chips -->
+            <div class="mt-1.5 flex flex-wrap gap-1">
               @for (size of item.sizes; track size) {
                 <button
                   type="button"
                   (click)="selectSize(item.id, size)"
-                  [class.bg-primary]="getSelection(item.id).size === size"
-                  [class.text-primary-foreground]="getSelection(item.id).size === size"
-                  [class.border-primary]="getSelection(item.id).size === size"
-                  class="cursor-pointer rounded-md border bg-background px-2 py-0.5 text-[11px] font-medium transition-colors hover:bg-muted"
+                  [class.!bg-slate-900]="getSelection(item.id).size === size"
+                  [class.!border-slate-900]="getSelection(item.id).size === size"
+                  [class.!text-white]="getSelection(item.id).size === size"
+                  [class.bg-white/80]="getSelection(item.id).size !== size"
+                  [class.text-slate-800]="getSelection(item.id).size !== size"
+                  [class.border-slate-200/90]="getSelection(item.id).size !== size"
+                  class="cursor-pointer rounded-md border px-2 py-0.5 text-[10px] font-medium backdrop-blur-xs transition-all hover:border-slate-400 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
                 >
                   {{ size }}
                 </button>
@@ -185,13 +346,19 @@
             </div>
           </div>
 
-          <!-- Actions -->
-          <div class="mt-4 grid grid-cols-2 gap-2 px-0.5">
+          <!-- Price Pill + Customize / Order Actions -->
+          <div class="mt-3.5 flex items-center gap-2">
+            <span
+              class="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-semibold tabular-nums text-white dark:bg-white/15 dark:text-white"
+            >
+              {{ item.price | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </span>
+
             <button
               type="button"
               [disabled]="!hasColorAndSize(item)"
               (click)="onCustomize(item)"
-              class="cursor-pointer rounded-lg border bg-background py-1.5 text-xs font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+              class="flex-1 cursor-pointer rounded-lg border border-slate-200/90 bg-white/80 py-1.5 text-xs font-medium text-slate-800 backdrop-blur-xs transition-all hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
             >
               Customize
             </button>
@@ -200,9 +367,9 @@
               type="button"
               [disabled]="!hasColorAndSize(item)"
               (click)="onOrderNow(item)"
-              class="cursor-pointer rounded-lg bg-primary py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              class="flex-1 cursor-pointer rounded-lg bg-slate-900 py-1.5 text-xs font-medium text-white transition-all hover:bg-slate-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-indigo-500 dark:hover:bg-indigo-400"
             >
-              Order Now
+              Order
             </button>
           </div>
         </article>

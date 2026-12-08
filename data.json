@@ -6,8 +6,18 @@
       "description": "Soft breathable cotton T-shirt ideal for daily custom text and prints.",
       "price": 499,
       "category": "Classic Fit",
-      "colors": ["Black", "White", "Navy", "Grey"],
-      "sizes": ["S", "M", "L", "XL"],
+      "colors": [
+        "Black",
+        "White",
+        "Navy",
+        "Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -22,8 +32,19 @@
       "description": "Relaxed drop-shoulder fit with a roomy chest and back print area.",
       "price": 799,
       "category": "Oversized",
-      "colors": ["Black", "Off White", "Olive", "Beige"],
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        "Black",
+        "Off White",
+        "Olive",
+        "Beige"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -38,8 +59,18 @@
       "description": "Structured collar T-shirt suited for clean chest logos and emblems.",
       "price": 699,
       "category": "Polo",
-      "colors": ["Navy", "Black", "White", "Charcoal"],
-      "sizes": ["M", "L", "XL", "XXL"],
+      "colors": [
+        "Navy",
+        "Black",
+        "White",
+        "Charcoal"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -54,8 +85,17 @@
       "description": "Thick cotton jersey with a boxy silhouette built for bold graphic prints.",
       "price": 899,
       "category": "Oversized",
-      "colors": ["Charcoal", "Sand", "Black"],
-      "sizes": ["S", "M", "L", "XL"],
+      "colors": [
+        "Charcoal",
+        "Sand",
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -70,9 +110,19 @@
       "description": "Smooth long-staple cotton for sharp colour vibrancy and all-day comfort.",
       "price": 649,
       "category": "Classic Fit",
-      "colors": ["White", "Sky Blue", "Navy", "Black"],
-      "sizes": ["XS", "S", "M", "L", "XL"],
-      "image": "images/products/t-shirts.png",
+      "colors": [
+        "White",
+        "Sky Blue",
+        "Navy",
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -87,8 +137,17 @@
       "description": "Faded vintage wash finish that gives custom typography a retro look.",
       "price": 849,
       "category": "Oversized",
-      "colors": ["Washed Black", "Washed Grey", "Burgundy"],
-      "sizes": ["S", "M", "L", "XL"],
+      "colors": [
+        "Washed Black",
+        "Washed Grey",
+        "Burgundy"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -103,8 +162,17 @@
       "description": "Two-tone sporty sleeves with a clean front chest canvas for custom art.",
       "price": 599,
       "category": "Classic Fit",
-      "colors": ["White/Black", "White/Red", "Grey/Navy"],
-      "sizes": ["S", "M", "L", "XL"],
+      "colors": [
+        "White/Black",
+        "White/Red",
+        "Grey/Navy"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -119,8 +187,17 @@
       "description": "Casual placket neckline offering a smart yet relaxed base for custom text.",
       "price": 749,
       "category": "Polo",
-      "colors": ["Olive", "Navy", "Brown", "Black"],
-      "sizes": ["M", "L", "XL"],
+      "colors": [
+        "Olive",
+        "Navy",
+        "Brown",
+        "Black"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -135,8 +212,18 @@
       "description": "Extended length and wide shoulders designed for layered streetwear prints.",
       "price": 799,
       "category": "Oversized",
-      "colors": ["Black", "Stone", "Forest Green"],
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        "Black",
+        "Stone",
+        "Forest Green"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -151,8 +238,20 @@
       "description": "Airy cotton knit suited for warm weather, events, and quick custom runs.",
       "price": 449,
       "category": "Classic Fit",
-      "colors": ["White", "Black", "Yellow", "Teal"],
-      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "colors": [
+        "White",
+        "Black",
+        "Yellow",
+        "Teal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "image": "images/products/t-shirt-front.png",
       "images": {
         "front": "images/products/t-shirt-front.png",
@@ -162,18 +261,145 @@
       "stock": 150
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "9443710029",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "download (6)-Photoroom.png",
+          "scale": 127,
+          "x": 0,
+          "y": -31
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "",
+          "scale": 80,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-07T10:45:27.577Z",
+      "customerName": "Deepan",
+      "shippingAddress": "Tamil Nadu,  India, Villupuram - 605757",
+      "id": "HaA4RE9PRpQ"
+    },
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "9443710029",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "Moldura do Kratos.jpg",
+          "scale": 94,
+          "x": -1,
+          "y": -42
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "",
+          "scale": 80,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T03:56:29.913Z",
+      "customerName": "Deepan",
+      "shippingAddress": "Tamil Nadu,  India, Villupuram - 605757",
+      "id": "WSlLnhVV_14"
+    },
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "9443710029",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "download (14)-Picsart-BackgroundRemover.jpg",
+          "scale": 132,
+          "x": 1,
+          "y": -67
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "",
+          "scale": 80,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T04:55:03.139Z",
+      "customerName": "Deepan",
+      "shippingAddress": "Tamil Nadu,  India, Villupuram - 605757",
+      "id": "6MCJaHg2Mjs"
+    },
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "9443710029",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "BSA Motorcycles X Merlin Motorcycle Gear merch design_ - Alex Ramon Mas Studio.jpg",
+          "scale": 95,
+          "x": 1,
+          "y": -14
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "",
+          "scale": 80,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T05:02:43.817Z",
+      "customerName": "Deepan",
+      "shippingAddress": "Kallakurichi,  Tamil Nadu, Villupuram - 605757",
+      "id": "IICQn5cll5s"
+    }
+  ],
   "profile": {
     "name": "Aarav Sharma",
     "email": "aarav@example.com",
     "phone": "9876543210",
     "address": "12 MG Road, Bengaluru, Karnataka 560001"
   },
-  "orders": [],
-  "profile": {
-    "name": "Aarav Sharma",
-    "email": "aarav@example.com",
-    "phone": "9876543210",
-    "address": "12 MG Road, Bengaluru, Karnataka 560001"
-  }
+  "$schema": "./node_modules/json-server/schema.json"
 }

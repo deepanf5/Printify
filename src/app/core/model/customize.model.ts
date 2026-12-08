@@ -1,10 +1,19 @@
+export type OrderStatus = 'Confirmed' | 'Printing' | 'Delivered';
+export type OrderMode = 'plain' | 'custom';
+export type PrintSide = 'front' | 'back';
+export type PaymentMethod = 'UPI' | 'Card' | 'COD';
+
+export interface DesignPlacement {
+  logoDataUrl: string | null;
+  logoName: string;
+  scale: number;
+  x: number;
+  y: number;
+}
+
 export interface CustomDesign {
-  placement: 'front' | 'back';
-  text: string;
-  textColor: string;
-  fontFamily: string;
-  fontSize: number;
-  logoDataUrl?: string | null;
+  front?: DesignPlacement;
+  back?: DesignPlacement;
 }
 
 export interface OrderI {
@@ -16,8 +25,12 @@ export interface OrderI {
   quantity: number;
   unitPrice: number;
   totalPrice: number;
-  mode: 'plain' | 'custom';
+  mode: OrderMode;
+  paymentMethod?: PaymentMethod;
+  phone?: string;
   design?: CustomDesign;
-  status: 'Confirmed' | 'Printing' | 'Delivered';
+  status: OrderStatus;
   createdAt: string;
+  customerName: string;
+  shippingAddress?: string;
 }

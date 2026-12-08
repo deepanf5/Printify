@@ -78,7 +78,7 @@ export class SideBar {
       title: 'Shop',
       icon: 'lucidePackage',
       defaultOpen: true,
-      items: [{ title: 'All T-Shirts', route: '/shop' }],
+      items: [{ title: 'All T-Shirts', route: '/products' }],
     },
     {
       title: 'Customize',

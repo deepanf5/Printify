@@ -1,0 +1,380 @@
+<section class="mx-auto max-w-6xl space-y-6 pb-10">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        Checkout
+      </p>
+      <h1 class="text-xl font-semibold tracking-tight sm:text-2xl">Complete Your Order</h1>
+    </div>
+
+    <div class="flex items-center gap-2">
+      @if (mode() === 'custom') {
+        <a
+          routerLink="/customize"
+          [queryParams]="{ productId: activeProduct()?.id, color: color(), size: size() }"
+          class="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+        >
+          Edit Design
+        </a>
+      }
+      <a
+        routerLink="/shop"
+        class="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+      >
+        Back to Shop
+      </a>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div
+      class="rounded-xl border border-destructive/40 bg-destructive/10 p-3.5 text-xs text-destructive"
+    >
+      {{ error() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="h-80 animate-pulse rounded-2xl border bg-card lg:col-span-7"></div>
+      <div class="h-80 animate-pulse rounded-2xl border bg-card lg:col-span-5"></div>
+    </div>
+  } @else if (activeProduct(); as prod) {
+    <div class="grid items-start gap-6 lg:grid-cols-12">
+      <!-- Left: Delivery & Payment Details -->
+      <div class="space-y-5 rounded-2xl border bg-card p-5 shadow-2xs sm:p-6 lg:col-span-7">
+        <h2 class="text-sm font-semibold">Delivery Details</h2>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="space-y-1">
+            <label for="fullName" class="text-xs font-medium text-muted-foreground">
+              Full Name
+            </label>
+            <input
+              id="fullName"
+              type="text"
+              [ngModel]="fullName()"
+              (ngModelChange)="fullName.set($event)"
+              placeholder="Enter full name"
+              class="w-full rounded-lg border bg-background px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="phone" class="text-xs font-medium text-muted-foreground">
+              Phone Number (10 digits)
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              maxlength="10"
+              [ngModel]="phone()"
+              (ngModelChange)="phone.set($event)"
+              placeholder="9876543210"
+              class="w-full rounded-lg border bg-background px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+            />
+          </div>
+        </div>
+
+        <!-- Pan-India Street Address Autocomplete -->
+        <div class="relative space-y-1">
+          <label for="addressLine" class="text-xs font-medium text-muted-foreground">
+            Street Address / Area / Landmark
+          </label>
+          <input
+            id="addressLine"
+            type="text"
+            autocomplete="street-address"
+            [ngModel]="addressLine()"
+            (ngModelChange)="onAddressInput($event)"
+            (focus)="showSuggestions.set(addressSuggestions().length > 0)"
+            (blur)="onAddressBlur()"
+            placeholder="Start typing street, locality, or city anywhere in India..."
+            class="w-full rounded-lg border bg-background px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+          />
+
+          @if (addressLoading()) {
+            <p class="pt-0.5 text-[11px] text-muted-foreground">
+              Searching addresses across India...
+            </p>
+          }
+
+          @if (showSuggestions() && addressSuggestions().length > 0) {
+            <ul
+              role="listbox"
+              aria-label="Address suggestions"
+              class="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border bg-popover p-1 text-xs shadow-md"
+            >
+              @for (item of addressSuggestions(); track item.placeId) {
+                <li>
+                  <button
+                    type="button"
+                    (mousedown)="selectAddressSuggestion(item)"
+                    class="flex w-full cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-muted"
+                  >
+                    <span class="font-medium text-popover-foreground">{{ item.streetLine }}</span>
+                    <span class="line-clamp-1 text-[11px] text-muted-foreground">
+                      {{ item.label }}
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <!-- PIN Code First, Then Auto-Populated City -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="space-y-1">
+            <label for="pincode" class="text-xs font-medium text-muted-foreground">
+              PIN Code
+            </label>
+            <input
+              id="pincode"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              [ngModel]="pincode()"
+              (ngModelChange)="onPincodeChange($event)"
+              placeholder="6-digit PIN code"
+              class="w-full rounded-lg border bg-background px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+            />
+            @if (pincodeLoading()) {
+              <p class="text-[11px] text-muted-foreground">Detecting city...</p>
+            } @else if (pincodeHint(); as hint) {
+              <p class="text-[11px] text-muted-foreground">{{ hint }}</p>
+            }
+          </div>
+
+          <div class="space-y-1">
+            <label for="city" class="text-xs font-medium text-muted-foreground">City</label>
+            <input
+              id="city"
+              type="text"
+              [ngModel]="city()"
+              (ngModelChange)="city.set($event)"
+              placeholder="Auto-filled from PIN or enter city"
+              class="w-full rounded-lg border bg-background px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+            />
+          </div>
+        </div>
+
+        <hr class="border-border/70" />
+
+        <!-- Payment Method -->
+        <div class="space-y-2">
+          <h2 class="text-xs font-semibold">Payment Method</h2>
+          <div class="grid grid-cols-3 gap-2">
+            @for (method of paymentMethods; track method) {
+              <button
+                type="button"
+                (click)="paymentMethod.set(method)"
+                [class.bg-primary]="paymentMethod() === method"
+                [class.text-primary-foreground]="paymentMethod() === method"
+                [class.border-primary]="paymentMethod() === method"
+                class="cursor-pointer rounded-lg border bg-background py-2 text-xs font-medium transition-colors hover:bg-muted"
+              >
+                {{ method }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary with User Custom Design Preview -->
+      <div class="space-y-4 rounded-2xl border bg-card p-5 shadow-2xs sm:p-6 lg:col-span-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Order Summary</h2>
+          <span class="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium">
+            {{ mode() === 'custom' ? 'Custom Print' : 'Plain Tee' }}
+          </span>
+        </div>
+
+        <!-- T-Shirt + User Design Preview Stage -->
+        <div class="space-y-2.5 rounded-xl border bg-muted/30 p-3.5">
+          @if (mode() === 'custom') {
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium text-muted-foreground">
+                {{ previewSide() === 'front' ? 'Front Design' : 'Back Design' }}
+              </span>
+              <div class="inline-flex rounded-lg border bg-background p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  (click)="setPreviewSide('front')"
+                  [class.bg-primary]="previewSide() === 'front'"
+                  [class.text-primary-foreground]="previewSide() === 'front'"
+                  class="cursor-pointer rounded-md px-2.5 py-0.5 font-medium transition-colors"
+                >
+                  Front
+                </button>
+                <button
+                  type="button"
+                  (click)="setPreviewSide('back')"
+                  [class.bg-primary]="previewSide() === 'back'"
+                  [class.text-primary-foreground]="previewSide() === 'back'"
+                  class="cursor-pointer rounded-md px-2.5 py-0.5 font-medium transition-colors"
+                >
+                  Back
+                </button>
+              </div>
+            </div>
+          }
+
+          <div
+            class="relative mx-auto flex h-52 w-full items-center justify-center overflow-hidden rounded-xl border bg-white p-4"
+          >
+            @if (!brokenImage() && activePreviewImage()) {
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  [src]="activePreviewImage()"
+                  [alt]="prod.name + ' ' + previewSide()"
+                  (error)="brokenImage.set(true)"
+                  class="h-full w-full object-contain"
+                />
+                @if (color() !== 'Black') {
+                  <div
+                    [style.background-color]="shirtHex()"
+                    class="pointer-events-none absolute inset-0 opacity-35 mix-blend-screen"
+                  ></div>
+                }
+              </div>
+            } @else {
+              <svg viewBox="0 0 320 300" class="h-full w-auto" aria-hidden="true">
+                <path
+                  [attr.fill]="shirtHex()"
+                  stroke="rgba(100, 116, 139, 0.35)"
+                  stroke-width="2"
+                  d="M112 24 C128 42, 192 42, 208 24 L256 44 L298 106 L256 132 L234 98 L234 276 L86 276 L86 98 L64 132 L22 106 L64 44 Z"
+                />
+                @if (previewSide() === 'front') {
+                  <path
+                    fill="none"
+                    [attr.stroke]="trimStroke()"
+                    stroke-width="2.5"
+                    d="M115 27 C132 54, 188 54, 205 27"
+                  />
+                } @else {
+                  <path
+                    fill="none"
+                    [attr.stroke]="trimStroke()"
+                    stroke-width="2.5"
+                    d="M118 25 C138 33, 182 33, 202 25"
+                  />
+                  <path
+                    fill="none"
+                    stroke-dasharray="4 3"
+                    [attr.stroke]="trimStroke()"
+                    stroke-width="1.8"
+                    d="M86 68 Q160 78 234 68"
+                  />
+                }
+              </svg>
+            }
+
+            <!-- User Uploaded Artwork Overlay -->
+            @if (mode() === 'custom' && activeSideDesign(); as sideCfg) {
+              @if (sideCfg.logoDataUrl) {
+                <div
+                  [style.transform]="
+                    'translate(' + sideCfg.x * 0.45 + 'px, ' + sideCfg.y * 0.45 + 'px)'
+                  "
+                  class="pointer-events-none absolute flex h-20 w-16 items-center justify-center overflow-visible select-none"
+                >
+                  <img
+                    [src]="sideCfg.logoDataUrl"
+                    [alt]="sideCfg.logoName || 'Custom Artwork'"
+                    [style.width.%]="sideCfg.scale"
+                    [style.height.%]="sideCfg.scale"
+                    [style.max-width]="'none'"
+                    [style.max-height]="'none'"
+                    draggable="false"
+                    class="object-contain"
+                  />
+                </div>
+              }
+            }
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <div class="min-w-0">
+              <p class="truncate text-xs font-semibold sm:text-sm">{{ prod.name }}</p>
+              <p class="text-[11px] text-muted-foreground">{{ color() }} · Size {{ size() }}</p>
+            </div>
+            @if (mode() === 'custom' && activeSideDesign()?.logoName; as logoLabel) {
+              <span
+                class="max-w-32 truncate rounded-md border bg-background px-2 py-0.5 text-[10px] text-muted-foreground"
+              >
+                {{ logoLabel }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="space-y-2.5 rounded-xl bg-muted/45 p-4 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground">Quantity</span>
+            <div class="inline-flex items-center gap-2 rounded-md border bg-background px-2 py-0.5">
+              <button
+                type="button"
+                (click)="updateQuantity(-1)"
+                class="cursor-pointer font-bold hover:text-foreground"
+              >
+                &minus;
+              </button>
+              <span class="w-4 text-center font-semibold tabular-nums">{{ quantity() }}</span>
+              <button
+                type="button"
+                (click)="updateQuantity(1)"
+                class="cursor-pointer font-bold hover:text-foreground"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Unit Price</span>
+            <span class="tabular-nums">{{
+              unitPrice() | currency: 'INR' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Subtotal</span>
+            <span class="tabular-nums">{{
+              subtotal() | currency: 'INR' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Delivery</span>
+            <span class="font-medium tabular-nums">
+              @if (deliveryFee() === 0) {
+                FREE
+              } @else {
+                {{ deliveryFee() | currency: 'INR' : 'symbol' : '1.0-0' }}
+              }
+            </span>
+          </div>
+
+          <div class="flex justify-between border-t border-border/70 pt-2.5 text-sm font-bold">
+            <span>Total Payable</span>
+            <span class="tabular-nums">{{
+              grandTotal() | currency: 'INR' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+        </div>
+
+        <button
+          hlmBtn
+          type="button"
+          [disabled]="!isFormValid() || submitting()"
+          (click)="submitCheckout()"
+          class="w-full cursor-pointer rounded-xl py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {{ submitting() ? 'Processing...' : 'Place Order' }}
+        </button>
+      </div>
+    </div>
+  }
+</section>

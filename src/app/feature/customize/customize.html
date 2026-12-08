@@ -1,26 +1,38 @@
 <section class="mx-auto max-w-6xl space-y-6 pb-8">
-  <div class="flex items-center justify-between border-b pb-3">
+  <!-- Top Header -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
     <div>
-      <h1 class="text-xl font-semibold tracking-tight">Customize T-Shirt</h1>
+      <h1 class="text-xl font-semibold tracking-tight text-foreground">Customize T-Shirt</h1>
       <p class="text-xs text-muted-foreground">
         Upload up to {{ maxImages }} images, pick one for Front or Back, and drag or adjust
         position.
       </p>
     </div>
 
-    @if (uploadedLogos().length > 0) {
+    <div class="flex items-center gap-2">
       <button
         type="button"
-        (click)="clearAllUploads(fileInput)"
-        class="cursor-pointer rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
+        (click)="openPreview()"
+        class="cursor-pointer rounded-lg border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
-        Clear All ({{ uploadedLogos().length }}/{{ maxImages }})
+        Preview Design
       </button>
-    }
+
+      @if (uploadedLogos().length > 0) {
+        <button
+          type="button"
+          (click)="clearAllUploads(fileInput)"
+          class="cursor-pointer rounded-lg border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          Clear All ({{ uploadedLogos().length }}/{{ maxImages }})
+        </button>
+      }
+    </div>
   </div>
 
+  <!-- Main 12-Column Customizer Grid -->
   <div class="grid items-start gap-6 lg:grid-cols-12">
-    <!-- Shirt Preview Stage -->
+    <!-- Left: Shirt Preview Stage -->
     <div class="space-y-3 rounded-2xl border bg-card p-5 lg:col-span-7">
       <div class="flex items-center justify-between">
         <span class="text-xs font-medium text-muted-foreground">
@@ -33,8 +45,10 @@
               type="button"
               (click)="setAngle($any(view))"
               [class.bg-card]="angle() === view"
+              [class.text-foreground]="angle() === view"
+              [class.text-muted-foreground]="angle() !== view"
               [class.shadow-2xs]="angle() === view"
-              class="cursor-pointer rounded-md px-3 py-1 font-medium capitalize transition-all"
+              class="cursor-pointer rounded-md px-3 py-1 font-medium capitalize transition-all hover:text-foreground"
             >
               {{ view }}
             </button>
@@ -103,7 +117,7 @@
             (pointerdown)="onArtworkPointerDown($event)"
             [style.transform]="'translate(' + posX() + 'px, ' + posY() + 'px)'"
             title="Drag to position manually"
-            class="group/logo absolute flex h-44 w-36 cursor-grab items-center justify-center overflow-visible rounded-md px-2 active:cursor-grabbing touch-none select-none hover:outline hover:outline-1 hover:outline-dashed hover:outline-slate-400"
+            class="group/logo absolute flex h-44 w-36 cursor-grab items-center justify-center rounded-md px-2 active:cursor-grabbing touch-none select-none hover:outline hover:outline-1 hover:outline-dashed hover:outline-slate-400"
           >
             <button
               type="button"
@@ -113,7 +127,7 @@
               title="Remove logo"
               class="pointer-events-auto absolute -top-2 -right-2 z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border bg-background text-[11px] font-bold text-foreground shadow-2xs opacity-0 transition-opacity group-hover/logo:opacity-100 hover:bg-destructive hover:text-destructive-foreground"
             >
-              ×
+              &times;
             </button>
 
             <img
@@ -131,11 +145,11 @@
       </div>
     </div>
 
-    <!-- Upload, Gallery & Position Controls -->
+    <!-- Right: Upload, Gallery & Position Controls -->
     <div class="space-y-5 rounded-2xl border bg-card p-5 lg:col-span-5">
       @if (activeProduct(); as prod) {
         <div class="space-y-1.5">
-          <span class="text-xs font-semibold">Shirt Color</span>
+          <span class="text-xs font-semibold text-foreground">Shirt Color</span>
           <div class="flex flex-wrap gap-1.5">
             @for (color of prod.colors; track color) {
               <button
@@ -144,7 +158,9 @@
                 [class.bg-primary]="shirtColor() === color"
                 [class.text-primary-foreground]="shirtColor() === color"
                 [class.border-primary]="shirtColor() === color"
-                class="cursor-pointer rounded-md border bg-background px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted"
+                [class.bg-background]="shirtColor() !== color"
+                [class.text-foreground]="shirtColor() !== color"
+                class="cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted hover:text-foreground"
               >
                 {{ color }}
               </button>
@@ -153,15 +169,37 @@
         </div>
       }
 
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <label for="shirt-image-upload" class="block text-xs font-semibold">
+          <label for="shirt-image-upload" class="block text-xs font-semibold text-foreground">
             Upload Images / Logos
           </label>
-          <span class="text-[11px] text-muted-foreground">
+          <span
+            class="rounded-full border bg-muted/60 px-2 py-0.5 text-[10px] font-medium tabular-nums text-muted-foreground"
+          >
             {{ uploadedLogos().length }} / {{ maxImages }} uploaded
           </span>
         </div>
+
+        <label
+          for="shirt-image-upload"
+          [class.opacity-50]="remainingSlots() === 0"
+          [class.cursor-not-allowed]="remainingSlots() === 0"
+          [class.cursor-pointer]="remainingSlots() > 0"
+          class="group/drop flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-muted/25 px-4 py-5 text-center transition-colors hover:border-primary/60 hover:bg-muted/50"
+        >
+          <span
+            class="rounded-lg border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-2xs transition-colors group-hover/drop:bg-muted group-hover/drop:text-foreground"
+          >
+            {{ remainingSlots() > 0 ? 'Choose Image(s)' : 'Limit Reached (4/4)' }}
+          </span>
+          <span class="text-[11px] text-muted-foreground">
+            PNG, JPG, WebP, or SVG &middot; Up to 5 MB each
+          </span>
+          <span class="text-[10px] text-muted-foreground/80">
+            {{ remainingSlots() }} slot(s) remaining
+          </span>
+        </label>
 
         <input
           #fileInput
@@ -171,15 +209,13 @@
           multiple
           [disabled]="remainingSlots() === 0"
           (change)="onFilesSelected($event)"
-          class="block w-full cursor-pointer rounded-lg border bg-background px-3 py-2 text-xs file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium disabled:cursor-not-allowed disabled:opacity-50"
+          class="sr-only"
         />
-        <p class="text-[11px] text-muted-foreground">
-          Add up to {{ maxImages }} images one by one or together (up to 5 MB each).
-        </p>
 
         @if (uploadError(); as err) {
           <p
-            class="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            role="alert"
+            class="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"
           >
             {{ err }}
           </p>
@@ -190,34 +226,53 @@
       @if (uploadedLogos().length > 0) {
         <div class="space-y-2 border-t pt-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold">Pick Image for {{ angle() }}</span>
-            <span class="text-[11px] text-muted-foreground">
-              {{ remainingSlots() }} slot(s) left
+            <span class="text-xs font-semibold text-foreground capitalize">
+              Pick Image for {{ angle() }}
             </span>
+            <button
+              type="button"
+              (click)="clearAllUploads(fileInput)"
+              class="cursor-pointer text-[11px] font-medium text-muted-foreground transition-colors hover:text-destructive"
+            >
+              Clear all
+            </button>
           </div>
 
           <div class="grid grid-cols-2 gap-2 rounded-xl border bg-muted/30 p-2 sm:grid-cols-4">
             @for (logo of uploadedLogos(); track logo.id) {
               <div
-                class="flex flex-col items-center gap-1 rounded-lg border bg-background p-1.5 transition-all"
                 [class.border-primary]="activeLogo()?.id === logo.id"
+                [class.bg-background]="activeLogo()?.id === logo.id"
+                [class.bg-background/75]="activeLogo()?.id !== logo.id"
                 [class.ring-1]="activeLogo()?.id === logo.id"
                 [class.ring-primary]="activeLogo()?.id === logo.id"
+                class="group/thumb relative flex flex-col items-center gap-1 rounded-lg border p-1.5 transition-all"
               >
                 <button
                   type="button"
-                  (click)="selectLogo(logo.id)"
-                  class="flex w-full cursor-pointer flex-col items-center gap-1"
+                  (click)="removeLogo(logo.id, fileInput)"
+                  aria-label="Remove {{ logo.name }}"
+                  title="Remove image"
+                  class="absolute -top-1.5 -right-1.5 z-10 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full border bg-background text-[10px] font-bold text-muted-foreground opacity-80 transition-all group-hover/thumb:opacity-100 hover:border-destructive hover:bg-destructive hover:text-destructive-foreground"
                 >
-                  <img [src]="logo.dataUrl" [alt]="logo.name" class="h-10 w-10 object-contain" />
-                  <span class="w-full truncate text-[10px] font-medium">{{ logo.name }}</span>
+                  &times;
                 </button>
+
                 <button
                   type="button"
-                  (click)="removeLogo(logo.id, fileInput)"
-                  class="cursor-pointer text-[9px] text-muted-foreground hover:text-destructive"
+                  (click)="selectLogo(logo.id)"
+                  class="flex w-full cursor-pointer flex-col items-center gap-1 text-foreground hover:text-foreground"
                 >
-                  Remove
+                  <div
+                    class="flex h-11 w-full items-center justify-center rounded-md bg-muted/40 p-1"
+                  >
+                    <img
+                      [src]="logo.dataUrl"
+                      [alt]="logo.name"
+                      class="h-full w-full object-contain"
+                    />
+                  </div>
+                  <span class="w-full truncate text-[10px] font-medium">{{ logo.name }}</span>
                 </button>
               </div>
             }
@@ -228,8 +283,8 @@
       @if (activeLogo()) {
         <div class="space-y-1.5 border-t pt-4">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold">Artwork Size ({{ angle() }})</span>
-            <span class="text-muted-foreground">{{ imageScale() }}%</span>
+            <span class="font-semibold text-foreground">Artwork Size ({{ angle() }})</span>
+            <span class="tabular-nums text-muted-foreground">{{ imageScale() }}%</span>
           </div>
           <input
             type="range"
@@ -237,18 +292,18 @@
             max="150"
             [value]="imageScale()"
             (input)="onScaleChange($event)"
-            class="w-full accent-primary"
+            class="w-full cursor-pointer accent-primary"
           />
         </div>
 
         <!-- Position Presets + Manual Sliders -->
         <div class="space-y-3 border-t pt-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold">Position ({{ angle() }})</span>
+            <span class="text-xs font-semibold text-foreground">Position ({{ angle() }})</span>
             <button
               type="button"
               (click)="resetPosition()"
-              class="cursor-pointer text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              class="cursor-pointer text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               Center
             </button>
@@ -258,35 +313,35 @@
             <button
               type="button"
               (click)="applyPreset('center')"
-              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Center
             </button>
             <button
               type="button"
               (click)="applyPreset('top-center')"
-              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Top Center
             </button>
             <button
               type="button"
               (click)="applyPreset('lower-center')"
-              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Lower Center
             </button>
             <button
               type="button"
               (click)="applyPreset('left')"
-              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Left
             </button>
             <button
               type="button"
               (click)="applyPreset('right')"
-              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium hover:bg-muted"
+              class="cursor-pointer rounded-md border bg-background px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Right
             </button>
@@ -303,7 +358,7 @@
               max="75"
               [value]="posX()"
               (input)="onPosXChange($event)"
-              class="w-full accent-primary"
+              class="w-full cursor-pointer accent-primary"
             />
           </div>
 
@@ -318,11 +373,112 @@
               max="80"
               [value]="posY()"
               (input)="onPosYChange($event)"
-              class="w-full accent-primary"
+              class="w-full cursor-pointer accent-primary"
             />
           </div>
         </div>
       }
     </div>
   </div>
+
+  <!-- Full-Viewport Locked Preview Overlay -->
+  @if (previewOpen()) {
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Final T-Shirt Preview"
+      class="fixed inset-0 z-50 flex h-dvh w-screen flex-col overflow-y-auto bg-background"
+    >
+      <header class="flex shrink-0 items-center justify-between border-b bg-card px-6 py-3.5">
+        <div class="flex items-center gap-3">
+          <h2 class="text-base font-semibold tracking-tight text-foreground">
+            Final T-Shirt Preview
+          </h2>
+          <span
+            class="rounded-full border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+          >
+            Locked
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            (click)="closePreview()"
+            class="cursor-pointer rounded-lg border bg-background px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            Back to Customize
+          </button>
+          <button
+            type="button"
+            (click)="proceedToOrder()"
+            class="cursor-pointer rounded-lg bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Continue to Checkout
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-6 py-6 lg:grid-cols-12"
+      >
+        <div class="lg:col-span-8">
+          <app-preview
+            [productId]="activeProduct()?.id ?? ''"
+            [productName]="activeProduct()?.name ?? 'T-Shirt'"
+            [color]="shirtColor()"
+            [shirtHex]="shirtFill()"
+            [frontImage]="activeProduct()?.images?.front ?? activeProduct()?.image ?? ''"
+            [backImage]="activeProduct()?.images?.back ?? ''"
+            [frontDesign]="frontDesignValue()"
+            [backDesign]="backDesignValue()"
+            [initialSide]="angle()"
+          />
+        </div>
+
+        <aside class="space-y-4 rounded-2xl border bg-card p-6 shadow-2xs lg:col-span-4">
+          <h3 class="text-sm font-semibold text-foreground">Locked Design Details</h3>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-start justify-between gap-4 border-b py-2">
+              <span class="shrink-0 text-muted-foreground">Shirt</span>
+              <span class="text-right font-medium text-foreground">
+                {{ activeProduct()?.name ?? 'T-Shirt' }}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b py-2">
+              <span class="shrink-0 text-muted-foreground">Color</span>
+              <span class="text-right font-medium text-foreground">{{ shirtColor() }}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b py-2">
+              <span class="shrink-0 text-muted-foreground">Front Logo</span>
+              <span class="max-w-[180px] truncate text-right font-medium text-foreground">
+                {{ frontDesignValue().logoName || 'None' }}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b py-2">
+              <span class="shrink-0 text-muted-foreground">Back Logo</span>
+              <span class="max-w-[180px] truncate text-right font-medium text-foreground">
+                {{ backDesignValue().logoName || 'None' }}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b py-2">
+              <span class="shrink-0 text-muted-foreground">Front Size / Pos</span>
+              <span class="tabular-nums text-right font-medium text-foreground">
+                {{ frontDesignValue().scale }}% · ({{ frontDesignValue().x }},
+                {{ frontDesignValue().y }})
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-2">
+              <span class="shrink-0 text-muted-foreground">Back Size / Pos</span>
+              <span class="tabular-nums text-right font-medium text-foreground">
+                {{ backDesignValue().scale }}% · ({{ backDesignValue().x }},
+                {{ backDesignValue().y }})
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  }
 </section>

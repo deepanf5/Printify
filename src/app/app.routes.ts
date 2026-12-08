@@ -20,6 +20,18 @@ export const routes: Routes = [
         path: 'customize',
         loadComponent: () => import('./feature/customize/customize').then((c) => c.Customize),
       },
+      {
+        path: 'orders',
+        loadComponent: () => import('./feature/orders/orders').then((c) => c.Orders),
+      },
+      {
+        path: 'check-out',
+        loadComponent: () => import('./feature/checkout/checkout').then((c) => c.Checkout),
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./feature/profile/profile').then((c) => c.Profile),
+      },
     ],
   },
 ];

@@ -1,0 +1,98 @@
+<div class="space-y-3 rounded-2xl border bg-card p-5 shadow-2xs">
+  <div class="flex items-center justify-between gap-3">
+    <span class="text-xs font-medium text-muted-foreground">
+      {{ color() }} · {{ viewSide() }} view (locked)
+    </span>
+
+    <div class="inline-flex rounded-lg border bg-muted/60 p-0.5 text-xs">
+      <button
+        type="button"
+        (click)="setViewSide('front')"
+        [class.bg-card]="viewSide() === 'front'"
+        [class.shadow-2xs]="viewSide() === 'front'"
+        class="cursor-pointer rounded-md px-3 py-1 font-medium"
+      >
+        Front
+      </button>
+      <button
+        type="button"
+        (click)="setViewSide('back')"
+        [class.bg-card]="viewSide() === 'back'"
+        [class.shadow-2xs]="viewSide() === 'back'"
+        class="cursor-pointer rounded-md px-3 py-1 font-medium"
+      >
+        Back
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="relative flex h-[62vh] min-h-[420px] max-h-[660px] w-full items-center justify-center overflow-hidden rounded-xl border bg-white p-4"
+  >
+    @if (activeShirtImage()) {
+      <div class="relative flex h-full w-full items-center justify-center">
+        <img
+          [src]="activeShirtImage()"
+          [alt]="productName() + ' ' + viewSide()"
+          class="h-full w-full object-contain scale-110"
+        />
+        @if (color() !== 'Black') {
+          <div
+            [style.background-color]="shirtHex()"
+            class="pointer-events-none absolute inset-0 opacity-35 mix-blend-screen"
+          ></div>
+        }
+      </div>
+    } @else {
+      <svg viewBox="0 0 320 300" class="h-full w-auto max-h-[560px]" aria-hidden="true">
+        <path
+          [attr.fill]="shirtHex()"
+          stroke="rgba(100, 116, 139, 0.35)"
+          stroke-width="2"
+          d="M112 24 C128 42, 192 42, 208 24 L256 44 L298 106 L256 132 L234 98 L234 276 L86 276 L86 98 L64 132 L22 106 L64 44 Z"
+        />
+        @if (viewSide() === 'front') {
+          <path
+            fill="none"
+            [attr.stroke]="trimStroke()"
+            stroke-width="2.5"
+            d="M115 27 C132 54, 188 54, 205 27"
+          />
+        } @else {
+          <path
+            fill="none"
+            [attr.stroke]="trimStroke()"
+            stroke-width="2.5"
+            d="M118 25 C138 33, 182 33, 202 25"
+          />
+          <path
+            fill="none"
+            stroke-dasharray="4 3"
+            [attr.stroke]="trimStroke()"
+            stroke-width="1.8"
+            d="M86 68 Q160 78 234 68"
+          />
+        }
+      </svg>
+    }
+
+    <!-- Fixed Logo Overlay (No drag, no edits) -->
+    @if (activeSide().logoDataUrl; as logoSrc) {
+      <div
+        [style.transform]="'translate(' + activeSide().x + 'px, ' + activeSide().y + 'px)'"
+        class="pointer-events-none absolute flex h-48 w-40 items-center justify-center overflow-visible px-2 select-none"
+      >
+        <img
+          [src]="logoSrc"
+          [alt]="activeSide().logoName"
+          [style.width.%]="activeSide().scale"
+          [style.height.%]="activeSide().scale"
+          [style.max-width]="'none'"
+          [style.max-height]="'none'"
+          draggable="false"
+          class="pointer-events-none object-contain"
+        />
+      </div>
+    }
+  </div>
+</div>
