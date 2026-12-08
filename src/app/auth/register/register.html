@@ -1,0 +1,272 @@
+<section class="min-h-screen bg-[#0c0d0f] text-neutral-100 grid grid-cols-1 lg:grid-cols-12">
+  <!-- Left Column: Dark Showcase Panel with Subtle Studio Graphics -->
+  <div class="hidden lg:flex lg:col-span-6 p-6 items-center justify-center">
+    <div
+      class="relative w-full h-full min-h-[640px] rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#17181c] via-[#121316] to-[#0d0e11] p-10 flex flex-col items-center justify-center overflow-hidden"
+    >
+      <!-- Subtle architectural grid & soft accent glow -->
+      <div
+        class="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style="
+          background-image:
+            linear-gradient(to right, #ffffff 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+          background-size: 36px 36px;
+        "
+      ></div>
+      <div
+        class="pointer-events-none absolute h-72 w-72 rounded-full blur-3xl opacity-20"
+        style="background-color: oklch(0.56 0.13 230)"
+      ></div>
+
+      <!-- Center Brand + Minimal Apparel & Print Graphics -->
+      <div class="relative z-10 w-full max-w-sm flex flex-col items-center text-center">
+        <!-- Top Pill -->
+        <div
+          class="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium"
+          style="
+            background-color: oklch(0.56 0.13 230 / 0.12);
+            border-color: oklch(0.56 0.13 230 / 0.35);
+            color: oklch(0.78 0.13 230);
+          "
+        >
+          <span
+            class="h-1.5 w-1.5 rounded-full"
+            style="background-color: oklch(0.68 0.13 230)"
+          ></span>
+          <span>Garment Print Studio</span>
+        </div>
+
+        <!-- Centered Printify Badge -->
+        <div
+          class="px-6 py-3 rounded-2xl border flex items-center justify-center text-2xl font-semibold tracking-tight shadow-lg"
+          style="
+            background-color: oklch(0.56 0.13 230 / 0.18);
+            border-color: oklch(0.56 0.13 230 / 0.5);
+          "
+        >
+          <span style="color: oklch(0.8 0.13 230)">Printify</span>
+        </div>
+
+        <p class="mt-3.5 max-w-xs text-xs text-neutral-400 leading-relaxed">
+          Custom apparel studio &amp; live front/back garment preview.
+        </p>
+
+        <!-- Minimal Vector Graphic Strip: Tee Outline, Crop Marks & Color Swatches -->
+        <div
+          class="mt-8 w-full rounded-xl border border-neutral-800/90 bg-[#141519]/90 p-4 backdrop-blur-xs"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <!-- Minimal Tee Wireframe SVG -->
+            <div class="flex items-center gap-3">
+              <div
+                class="h-12 w-12 rounded-xl border flex items-center justify-center shrink-0"
+                style="
+                  background-color: oklch(0.56 0.13 230 / 0.12);
+                  border-color: oklch(0.56 0.13 230 / 0.35);
+                "
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  style="color: oklch(0.76 0.13 230)"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8.5 4.5 12 6.5l3.5-2 4.5 2.5-1.5 4.5-2.5-1v9h-8v-9l-2.5 1L4 7l4.5-2.5Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-dasharray="1.5 1.5"
+                    d="M9.5 11.5h5v4h-5v-4Z"
+                  />
+                </svg>
+              </div>
+              <div class="text-left">
+                <p class="text-xs font-medium text-neutral-200">Front &amp; Back Zones</p>
+                <p class="text-[11px] text-neutral-500">Aligned print guides &amp; sizing</p>
+              </div>
+            </div>
+
+            <!-- Swatch Dots -->
+            <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+              <span
+                class="h-3.5 w-3.5 rounded-full border border-white/20"
+                style="background-color: oklch(0.56 0.13 230)"
+              ></span>
+              <span class="h-3.5 w-3.5 rounded-full border border-white/15 bg-neutral-200"></span>
+              <span class="h-3.5 w-3.5 rounded-full border border-white/15 bg-neutral-700"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Register Form -->
+  <div class="lg:col-span-6 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16">
+    <div class="w-full max-w-md space-y-6">
+      <div class="space-y-1.5">
+        <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
+          Create your account
+        </h1>
+        <p class="text-sm sm:text-base text-neutral-400">
+          Start designing custom apparel in minutes.
+        </p>
+      </div>
+
+      @if (errorMessage()) {
+        <div
+          role="alert"
+          class="rounded-lg border border-red-500/30 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-300"
+        >
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Google Register Button -->
+      <button
+        type="button"
+        (click)="onGoogleRegister()"
+        class="w-full h-10 rounded-lg border border-neutral-800 bg-[#141518] hover:bg-[#1b1d21] text-xs font-medium text-neutral-200 inline-flex items-center justify-center gap-2 transition cursor-pointer"
+      >
+        <span class="font-bold text-amber-400">G</span>
+        <span>Continue with Google</span>
+      </button>
+
+      <!-- Divider -->
+      <div class="relative flex items-center justify-center py-0.5">
+        <div class="w-full border-t border-neutral-800/80"></div>
+        <span class="px-3 text-xs text-neutral-500 bg-[#0c0d0f]">Or</span>
+        <div class="w-full border-t border-neutral-800/80"></div>
+      </div>
+
+      <!-- Register Signal Form -->
+      <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+        <!-- Full Name -->
+        <div class="space-y-2">
+          <label hlmLabel for="fullName" class="text-xs font-medium text-neutral-300">
+            Full Name
+          </label>
+          <input
+            hlmInput
+            id="fullName"
+            type="text"
+            [formField]="registerForm.fullName"
+            placeholder="Enter your full name"
+            class="w-full h-11 rounded-lg border-neutral-800 bg-[#141518] text-sm text-white placeholder:text-neutral-500 focus-visible:border-neutral-600"
+          />
+          @if (registerForm.fullName().touched() && registerForm.fullName().invalid()) {
+            <p class="text-xs text-red-400">
+              {{ registerForm.fullName().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-2">
+          <label hlmLabel for="email" class="text-xs font-medium text-neutral-300"> Email </label>
+          <input
+            hlmInput
+            id="email"
+            type="email"
+            [formField]="registerForm.email"
+            placeholder="Enter your email"
+            class="w-full h-11 rounded-lg border-neutral-800 bg-[#141518] text-sm text-white placeholder:text-neutral-500 focus-visible:border-neutral-600"
+          />
+          @if (registerForm.email().touched() && registerForm.email().invalid()) {
+            <p class="text-xs text-red-400">
+              {{ registerForm.email().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-2">
+          <label hlmLabel for="password" class="text-xs font-medium text-neutral-300">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              hlmInput
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              [formField]="registerForm.password"
+              placeholder="Create a password (min. 8 characters)"
+              class="w-full h-11 rounded-lg border-neutral-800 bg-[#141518] pr-12 text-sm text-white placeholder:text-neutral-500 focus-visible:border-neutral-600"
+            />
+            <button
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-200 text-xs cursor-pointer"
+            >
+              {{ showPassword() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          @if (registerForm.password().touched() && registerForm.password().invalid()) {
+            <p class="text-xs text-red-400">
+              {{ registerForm.password().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <!-- Terms & Privacy -->
+        <div class="pt-1">
+          <label class="inline-flex items-center gap-2.5 text-xs text-neutral-400 cursor-pointer">
+            <input
+              type="checkbox"
+              [formField]="registerForm.agreeTerms"
+              class="h-4 w-4 rounded border-neutral-700 bg-[#141518]"
+              style="accent-color: oklch(0.56 0.13 230)"
+            />
+            <span>
+              I agree to the
+              <a
+                routerLink="/terms"
+                class="text-neutral-200 underline underline-offset-2 hover:text-white"
+              >
+                Terms &amp; Privacy
+              </a>
+            </span>
+          </label>
+          @if (registerForm.agreeTerms().touched() && registerForm.agreeTerms().invalid()) {
+            <p class="mt-1.5 text-xs text-red-400">
+              {{ registerForm.agreeTerms().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            hlmBtn
+            type="submit"
+            [disabled]="submitting()"
+            class="w-full h-11 rounded-lg text-sm font-medium text-white transition cursor-pointer hover:brightness-110 disabled:opacity-50"
+            style="background-color: oklch(0.56 0.13 230)"
+          >
+            {{ submitting() ? 'Creating account...' : 'Create Account' }}
+          </button>
+        </div>
+      </form>
+
+      <p class="text-center text-xs text-neutral-500">
+        Already have an account?
+        <a
+          routerLink="/auth/login"
+          class="font-medium hover:underline"
+          style="color: oklch(0.72 0.13 230)"
+        >
+          Sign in
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

@@ -393,6 +393,72 @@
       "customerName": "Deepan",
       "shippingAddress": "Kallakurichi,  Tamil Nadu, Villupuram - 605757",
       "id": "IICQn5cll5s"
+    },
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "8220593410",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "Moldura do Kratos.jpg",
+          "scale": 108,
+          "x": 0,
+          "y": -23
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "",
+          "scale": 80,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T06:53:52.025Z",
+      "customerName": "Deepan",
+      "shippingAddress": "Tamil Nadu,  India, Villupuram - 605757",
+      "id": "2Rl_b482g6o"
+    },
+    {
+      "productId": "1",
+      "productName": "Everyday Classic Crew Tee",
+      "color": "Black",
+      "size": "M",
+      "quantity": 1,
+      "unitPrice": 648,
+      "totalPrice": 727,
+      "mode": "custom",
+      "paymentMethod": "UPI",
+      "phone": "9443710029",
+      "design": {
+        "front": {
+          "logoDataUrl": null,
+          "logoName": "Marvel Projects_ Visuals, Logos, and Branding Elements.jpg",
+          "scale": 101,
+          "x": 3,
+          "y": -40
+        },
+        "back": {
+          "logoDataUrl": null,
+          "logoName": "download (16)-Photoroom.png",
+          "scale": 123,
+          "x": 0,
+          "y": -118
+        }
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T08:52:59.239Z",
+      "customerName": "John",
+      "shippingAddress": "Villupuram Municipality Park,  Viluppuram, Viluppuram - 605602",
+      "id": "vn7FXGgQpjE"
     }
   ],
   "profile": {

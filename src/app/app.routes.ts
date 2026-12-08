@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { Layout } from './layout/layout/layout';
+import { Register } from './auth/register/register';
+import { Login } from './auth/login/login';
 
 export const routes: Routes = [
   {
@@ -33,5 +35,13 @@ export const routes: Routes = [
         loadComponent: () => import('./feature/profile/profile').then((c) => c.Profile),
       },
     ],
+  },
+  {
+    path: 'register',
+    component: Register,
+  },
+  {
+    path: 'login',
+    component: Login,
   },
 ];

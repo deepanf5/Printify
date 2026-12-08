@@ -16,8 +16,8 @@
           (click)="setDateFilter('all')"
           [class]="
             dateFilter() === 'all'
-              ? 'rounded-md bg-[#0095ff] px-3 py-1.5 text-white'
-              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900'
+              ? 'rounded-md bg-neutral-900 px-3 py-1.5 text-white cursor-pointer'
+              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900 cursor-pointer'
           "
         >
           All
@@ -27,8 +27,8 @@
           (click)="setDateFilter('1m')"
           [class]="
             dateFilter() === '1m'
-              ? 'rounded-md bg-[#0095ff] px-3 py-1.5 text-white'
-              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900'
+              ? 'rounded-md bg-neutral-900 px-3 py-1.5 text-white cursor-pointer'
+              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900 cursor-pointer'
           "
         >
           Last 1 Month
@@ -38,8 +38,8 @@
           (click)="setDateFilter('3m')"
           [class]="
             dateFilter() === '3m'
-              ? 'rounded-md bg-[#0095ff] px-3 py-1.5 text-white'
-              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900'
+              ? 'rounded-md bg-neutral-900 px-3 py-1.5 text-white cursor-pointer'
+              : 'rounded-md px-3 py-1.5 text-neutral-600 hover:text-neutral-900 cursor-pointer'
           "
         >
           Last 3 Months
@@ -50,7 +50,7 @@
         type="button"
         (click)="loadOrders()"
         [disabled]="loading()"
-        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+        class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 disabled:opacity-50 cursor-pointer"
       >
         {{ loading() ? 'Loading...' : 'Refresh' }}
       </button>

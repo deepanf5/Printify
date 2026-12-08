@@ -1,0 +1,21 @@
+:root {
+  --brand-primary: oklch(0.56 0.13 230);
+  --brand-primary-text: oklch(0.45 0.11 230);
+  --brand-surface-tint: oklch(0.97 0.012 230);
+  --brand-border: oklch(0.89 0.025 230);
+}
+
+.studio-dot,
+.studio-cta {
+  background-color: var(--brand-primary);
+}
+
+.studio-kicker,
+.studio-tee-svg {
+  color: var(--brand-primary-text);
+}
+
+.studio-hero-banner {
+  background-color: var(--brand-surface-tint);
+  border-color: var(--brand-border);
+}

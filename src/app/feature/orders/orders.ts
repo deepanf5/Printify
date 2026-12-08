@@ -68,7 +68,10 @@ export class Orders implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => {
-          this.orders.set([...data]);
+          const sorted = [...data].sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+          );
+          this.orders.set(sorted);
           this.loading.set(false);
         },
         error: (err) => {
